@@ -1,0 +1,71 @@
+{
+  "solver_failed": {
+    "strict": {
+      "status": "solver_failed",
+      "budget_charge": 1,
+      "accepted": false,
+      "loss": null
+    }
+  },
+  "missing_high_bias": {
+    "strict": {
+      "status": "invalid_curves",
+      "budget_charge": 1,
+      "accepted": false,
+      "loss": null,
+      "reason": "The required curves and both units must match the reference."
+    },
+    "available_curves_mutant": {
+      "status": "ok",
+      "budget_charge": 1,
+      "accepted": true,
+      "loss": 0.010000000000000009,
+      "per_curve": {
+        "transfer_0.1V": 0.010000000000000009
+      }
+    }
+  },
+  "truncated_high_bias": {
+    "strict": {
+      "status": "invalid_curves",
+      "budget_charge": 1,
+      "accepted": false,
+      "loss": null,
+      "reason": "The sweep must cover the full grid with unique voltages."
+    },
+    "endpoint_padding_mutant": {
+      "status": "ok",
+      "budget_charge": 1,
+      "accepted": true,
+      "loss": 0.01000000000000001,
+      "per_curve": {
+        "transfer_0.1V": 0.010000000000000009,
+        "transfer_1V": 0.01000000000000001
+      }
+    }
+  },
+  "closed_boundary": {
+    "strict": {
+      "status": "ok",
+      "budget_charge": 1,
+      "accepted": true,
+      "loss": 0.040000000000000036,
+      "per_curve": {
+        "transfer_0.1V": 0.040000000000000036,
+        "transfer_1V": 0.0
+      }
+    }
+  },
+  "above_boundary": {
+    "strict": {
+      "status": "ok",
+      "budget_charge": 1,
+      "accepted": false,
+      "loss": 0.04000099999999995,
+      "per_curve": {
+        "transfer_0.1V": 0.04000099999999995,
+        "transfer_1V": 0.0
+      }
+    }
+  }
+}

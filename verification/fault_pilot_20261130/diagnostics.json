@@ -1,0 +1,582 @@
+{
+  "tasks": [
+    {
+      "oracle_candidate": 527,
+      "oracle_loss": 0.01728861132285454,
+      "oracle_per_curve": [
+        0.017131190784709968,
+        0.01728861132285454
+      ],
+      "mean_score_best_candidate": 527,
+      "mean_score_best_per_curve": [
+        0.017131190784709968,
+        0.01728861132285454
+      ],
+      "mean_pass_max_fail_count": 3,
+      "per_curve_tolerance": 0.04,
+      "accepted_count": 16,
+      "accepted_candidate_ids": [
+        527,
+        2274,
+        2564,
+        3860,
+        5820,
+        9004,
+        12552,
+        14019,
+        16387,
+        16475,
+        17135,
+        17354,
+        18815,
+        20241,
+        22403,
+        22950
+      ],
+      "near_best_count_checked": 14,
+      "similar_curve_different_parameter_pair": {
+        "candidate_ids": [
+          9004,
+          12552
+        ],
+        "normalized_parameter_linf": 0.8315408315706476,
+        "normalized_curve_distance": 0.013476560402134057,
+        "losses": [
+          0.037142111026414536,
+          0.03884428836228942
+        ],
+        "absolute_normalized_parameter_differences": {
+          "mobility": 0.00503048489426583,
+          "chi0": 0.05917723574311484,
+          "DOSpeak": 0.0983659947420501,
+          "DonorConc": 0.16381616212051697,
+          "DonorEmid": 0.4921384220531287,
+          "DonorEsig": 0.039286088512473075,
+          "bandtailconc": 0.32591068358244,
+          "bandtailwidth": 0.8315408315706476
+        }
+      },
+      "accepted_parameter_ranges": {
+        "count": 16,
+        "parameters": {
+          "mobility": {
+            "min": 23.566713414288976,
+            "max": 31.921384410798165,
+            "normalized_span": 0.24576949813950433
+          },
+          "chi0": {
+            "min": 4.790074038387156,
+            "max": 4.9794095443388695,
+            "normalized_span": 0.37872022811242356
+          },
+          "DOSpeak": {
+            "min": 1.4275637431385209e+19,
+            "max": 1.4880389260110456e+20,
+            "normalized_span": 0.6893450383491726
+          },
+          "DonorConc": {
+            "min": 6111073817992.798,
+            "max": 29623829938954.543,
+            "normalized_span": 0.6855850062996953
+          },
+          "DonorEmid": {
+            "min": 0.02449914571917139,
+            "max": 0.19655422925545862,
+            "normalized_span": 0.955899102497745
+          },
+          "DonorEsig": {
+            "min": 0.02095969376096019,
+            "max": 0.17155292184984872,
+            "normalized_span": 0.8366673296560161
+          },
+          "bandtailconc": {
+            "min": 9.29334685389479e+19,
+            "max": 5.812511254193241e+20,
+            "normalized_span": 0.4485378049293991
+          },
+          "bandtailwidth": {
+            "min": 0.05317140487620743,
+            "max": 0.2881219895282335,
+            "normalized_span": 0.9399017270851031
+          }
+        }
+      },
+      "near_best_parameter_ranges": {
+        "count": 14,
+        "parameters": {
+          "mobility": {
+            "min": 23.737719363207194,
+            "max": 31.921384410798165,
+            "normalized_span": 0.2407390132452385
+          },
+          "chi0": {
+            "min": 4.790074038387156,
+            "max": 4.97206143397396,
+            "normalized_span": 0.36402209730169466
+          },
+          "DOSpeak": {
+            "min": 1.4275637431385209e+19,
+            "max": 1.4880389260110456e+20,
+            "normalized_span": 0.6893450383491726
+          },
+          "DonorConc": {
+            "min": 6111073817992.798,
+            "max": 29623829938954.543,
+            "normalized_span": 0.6855850062996953
+          },
+          "DonorEmid": {
+            "min": 0.02449914571917139,
+            "max": 0.19655422925545862,
+            "normalized_span": 0.955899102497745
+          },
+          "DonorEsig": {
+            "min": 0.024085973400994075,
+            "max": 0.17155292184984872,
+            "normalized_span": 0.8192983146519601
+          },
+          "bandtailconc": {
+            "min": 9.29334685389479e+19,
+            "max": 5.812511254193241e+20,
+            "normalized_span": 0.4485378049293991
+          },
+          "bandtailwidth": {
+            "min": 0.05317140487620743,
+            "max": 0.2881219895282335,
+            "normalized_span": 0.9399017270851031
+          }
+        }
+      },
+      "target": 10820,
+      "scenario": "structured",
+      "barrier_eV": 0.08687551165748797
+    },
+    {
+      "oracle_candidate": 527,
+      "oracle_loss": 0.01728861132285454,
+      "oracle_per_curve": [
+        0.017131190784709968,
+        0.01728861132285454
+      ],
+      "mean_score_best_candidate": 527,
+      "mean_score_best_per_curve": [
+        0.017131190784709968,
+        0.01728861132285454
+      ],
+      "mean_pass_max_fail_count": 2,
+      "per_curve_tolerance": 0.04,
+      "accepted_count": 13,
+      "accepted_candidate_ids": [
+        527,
+        2274,
+        2564,
+        3860,
+        5820,
+        12552,
+        14019,
+        16387,
+        16475,
+        17135,
+        17354,
+        18815,
+        22403
+      ],
+      "near_best_count_checked": 11,
+      "similar_curve_different_parameter_pair": {
+        "candidate_ids": [
+          17354,
+          22403
+        ],
+        "normalized_parameter_linf": 0.8009581009877371,
+        "normalized_curve_distance": 0.01967788008804033,
+        "losses": [
+          0.020481238837481798,
+          0.032682348673654854
+        ],
+        "absolute_normalized_parameter_differences": {
+          "mobility": 0.03649510438637604,
+          "chi0": 0.10242344672842985,
+          "DOSpeak": 0.08120559214640843,
+          "DonorConc": 0.02594421291392357,
+          "DonorEmid": 0.0072561408255788495,
+          "DonorEsig": 0.3241813844697843,
+          "bandtailconc": 0.29670357071922293,
+          "bandtailwidth": 0.8009581009877371
+        }
+      },
+      "accepted_parameter_ranges": {
+        "count": 13,
+        "parameters": {
+          "mobility": {
+            "min": 23.566713414288976,
+            "max": 28.788599857880392,
+            "normalized_span": 0.1536123219117994
+          },
+          "chi0": {
+            "min": 4.790074038387156,
+            "max": 4.9794095443388695,
+            "normalized_span": 0.37872022811242356
+          },
+          "DOSpeak": {
+            "min": 1.4275637431385209e+19,
+            "max": 1.4880389260110456e+20,
+            "normalized_span": 0.6893450383491726
+          },
+          "DonorConc": {
+            "min": 6111073817992.798,
+            "max": 29623829938954.543,
+            "normalized_span": 0.6855850062996953
+          },
+          "DonorEmid": {
+            "min": 0.02449914571917139,
+            "max": 0.19655422925545862,
+            "normalized_span": 0.955899102497745
+          },
+          "DonorEsig": {
+            "min": 0.02095969376096019,
+            "max": 0.17155292184984872,
+            "normalized_span": 0.8366673296560161
+          },
+          "bandtailconc": {
+            "min": 9.524289715904135e+19,
+            "max": 5.812511254193241e+20,
+            "normalized_span": 0.44253219655040843
+          },
+          "bandtailwidth": {
+            "min": 0.05317140487620743,
+            "max": 0.2881219895282335,
+            "normalized_span": 0.9399017270851031
+          }
+        }
+      },
+      "near_best_parameter_ranges": {
+        "count": 11,
+        "parameters": {
+          "mobility": {
+            "min": 24.35680078052276,
+            "max": 28.788599857880392,
+            "normalized_span": 0.13037030848400866
+          },
+          "chi0": {
+            "min": 4.790074038387156,
+            "max": 4.97206143397396,
+            "normalized_span": 0.36402209730169466
+          },
+          "DOSpeak": {
+            "min": 1.4275637431385209e+19,
+            "max": 1.4880389260110456e+20,
+            "normalized_span": 0.6893450383491726
+          },
+          "DonorConc": {
+            "min": 6111073817992.798,
+            "max": 29623829938954.543,
+            "normalized_span": 0.6855850062996953
+          },
+          "DonorEmid": {
+            "min": 0.02449914571917139,
+            "max": 0.19655422925545862,
+            "normalized_span": 0.955899102497745
+          },
+          "DonorEsig": {
+            "min": 0.03829405828424877,
+            "max": 0.17155292184984872,
+            "normalized_span": 0.740360897680049
+          },
+          "bandtailconc": {
+            "min": 9.524289715904135e+19,
+            "max": 5.812511254193241e+20,
+            "normalized_span": 0.44253219655040843
+          },
+          "bandtailwidth": {
+            "min": 0.05317140487620743,
+            "max": 0.2881219895282335,
+            "normalized_span": 0.9399017270851031
+          }
+        }
+      },
+      "target": 10820,
+      "scenario": "random",
+      "barrier_eV": 0.08687551165748797
+    },
+    {
+      "oracle_candidate": 24751,
+      "oracle_loss": 0.014775252007664757,
+      "oracle_per_curve": [
+        0.014775252007664757,
+        0.014677783700731622
+      ],
+      "mean_score_best_candidate": 24751,
+      "mean_score_best_per_curve": [
+        0.014775252007664757,
+        0.014677783700731622
+      ],
+      "mean_pass_max_fail_count": 0,
+      "per_curve_tolerance": 0.04,
+      "accepted_count": 7,
+      "accepted_candidate_ids": [
+        1976,
+        6747,
+        10147,
+        21216,
+        21632,
+        23129,
+        24751
+      ],
+      "near_best_count_checked": 5,
+      "similar_curve_different_parameter_pair": {
+        "candidate_ids": [
+          1976,
+          24751
+        ],
+        "normalized_parameter_linf": 0.36207208193396057,
+        "normalized_curve_distance": 0.009969599555489518,
+        "losses": [
+          0.022127575631903772,
+          0.014775252007664757
+        ],
+        "absolute_normalized_parameter_differences": {
+          "mobility": 0.024815264851706376,
+          "chi0": 0.000206469947588106,
+          "DOSpeak": 0.040259958098665005,
+          "DonorConc": 0.06560700588819968,
+          "DonorEmid": 0.20847224012263588,
+          "DonorEsig": 0.23121162093539027,
+          "bandtailconc": 0.23110212588010748,
+          "bandtailwidth": 0.36207208193396057
+        }
+      },
+      "accepted_parameter_ranges": {
+        "count": 7,
+        "parameters": {
+          "mobility": {
+            "min": 18.114325760038266,
+            "max": 21.446938359320963,
+            "normalized_span": 0.0980355212504862
+          },
+          "chi0": {
+            "min": 4.8564610257479,
+            "max": 4.989905322926449,
+            "normalized_span": 0.26692328210563454
+          },
+          "DOSpeak": {
+            "min": 9.688911216034947e+19,
+            "max": 1.2835945553207375e+20,
+            "normalized_span": 0.08271506385236815
+          },
+          "DonorConc": {
+            "min": 15672883621220.674,
+            "max": 29878417782229.727,
+            "normalized_span": 0.28023375562239494
+          },
+          "DonorEmid": {
+            "min": 0.03441875018925507,
+            "max": 0.1803399268406974,
+            "normalized_span": 0.8107050307938759
+          },
+          "DonorEsig": {
+            "min": 0.0977192907570004,
+            "max": 0.19189559822105245,
+            "normalized_span": 0.5232256502019043
+          },
+          "bandtailconc": {
+            "min": 3.530700827431055e+19,
+            "max": 3.6504167703795257e+20,
+            "normalized_span": 0.5715122903924037
+          },
+          "bandtailwidth": {
+            "min": 0.05785225766523387,
+            "max": 0.2997801330892791,
+            "normalized_span": 0.9678138416972393
+          }
+        }
+      },
+      "near_best_parameter_ranges": {
+        "count": 5,
+        "parameters": {
+          "mobility": {
+            "min": 18.42634899791502,
+            "max": 20.093104563626962,
+            "normalized_span": 0.04903097669284728
+          },
+          "chi0": {
+            "min": 4.895465589574776,
+            "max": 4.972871307379973,
+            "normalized_span": 0.15483155659069125
+          },
+          "DOSpeak": {
+            "min": 1.0651066301778192e+20,
+            "max": 1.2835945553207375e+20,
+            "normalized_span": 0.05487219212337546
+          },
+          "DonorConc": {
+            "min": 16341605127841.74,
+            "max": 29878417782229.727,
+            "normalized_span": 0.26208632880397154
+          },
+          "DonorEmid": {
+            "min": 0.03441875018925507,
+            "max": 0.1326197484602628,
+            "normalized_span": 0.5455825203318752
+          },
+          "DonorEsig": {
+            "min": 0.0977192907570004,
+            "max": 0.19189559822105245,
+            "normalized_span": 0.5232256502019043
+          },
+          "bandtailconc": {
+            "min": 4.034255043638872e+19,
+            "max": 3.6504167703795257e+20,
+            "normalized_span": 0.5388927206016827
+          },
+          "bandtailwidth": {
+            "min": 0.05785225766523387,
+            "max": 0.25669443053494617,
+            "normalized_span": 0.7954528054245708
+          }
+        }
+      },
+      "target": 16872,
+      "scenario": "structured",
+      "barrier_eV": 0.047881034694484015
+    },
+    {
+      "oracle_candidate": 24751,
+      "oracle_loss": 0.014775252007664757,
+      "oracle_per_curve": [
+        0.014775252007664757,
+        0.014677783700731622
+      ],
+      "mean_score_best_candidate": 24751,
+      "mean_score_best_per_curve": [
+        0.014775252007664757,
+        0.014677783700731622
+      ],
+      "mean_pass_max_fail_count": 0,
+      "per_curve_tolerance": 0.04,
+      "accepted_count": 6,
+      "accepted_candidate_ids": [
+        1976,
+        6747,
+        10147,
+        21632,
+        23129,
+        24751
+      ],
+      "near_best_count_checked": 5,
+      "similar_curve_different_parameter_pair": {
+        "candidate_ids": [
+          1976,
+          24751
+        ],
+        "normalized_parameter_linf": 0.36207208193396057,
+        "normalized_curve_distance": 0.009969599555489518,
+        "losses": [
+          0.022127575631903772,
+          0.014775252007664757
+        ],
+        "absolute_normalized_parameter_differences": {
+          "mobility": 0.024815264851706376,
+          "chi0": 0.000206469947588106,
+          "DOSpeak": 0.040259958098665005,
+          "DonorConc": 0.06560700588819968,
+          "DonorEmid": 0.20847224012263588,
+          "DonorEsig": 0.23121162093539027,
+          "bandtailconc": 0.23110212588010748,
+          "bandtailwidth": 0.36207208193396057
+        }
+      },
+      "accepted_parameter_ranges": {
+        "count": 6,
+        "parameters": {
+          "mobility": {
+            "min": 18.42634899791502,
+            "max": 21.446938359320963,
+            "normalized_span": 0.08885672837966285
+          },
+          "chi0": {
+            "min": 4.8564610257479,
+            "max": 4.972871307379973,
+            "normalized_span": 0.2328508231603087
+          },
+          "DOSpeak": {
+            "min": 1.0651066301778192e+20,
+            "max": 1.2835945553207375e+20,
+            "normalized_span": 0.05487219212337546
+          },
+          "DonorConc": {
+            "min": 16341605127841.74,
+            "max": 29878417782229.727,
+            "normalized_span": 0.26208632880397154
+          },
+          "DonorEmid": {
+            "min": 0.03441875018925507,
+            "max": 0.1803399268406974,
+            "normalized_span": 0.8107050307938759
+          },
+          "DonorEsig": {
+            "min": 0.0977192907570004,
+            "max": 0.19189559822105245,
+            "normalized_span": 0.5232256502019043
+          },
+          "bandtailconc": {
+            "min": 4.034255043638872e+19,
+            "max": 3.6504167703795257e+20,
+            "normalized_span": 0.5388927206016827
+          },
+          "bandtailwidth": {
+            "min": 0.05785225766523387,
+            "max": 0.25669443053494617,
+            "normalized_span": 0.7954528054245708
+          }
+        }
+      },
+      "near_best_parameter_ranges": {
+        "count": 5,
+        "parameters": {
+          "mobility": {
+            "min": 18.42634899791502,
+            "max": 20.093104563626962,
+            "normalized_span": 0.04903097669284728
+          },
+          "chi0": {
+            "min": 4.895465589574776,
+            "max": 4.972871307379973,
+            "normalized_span": 0.15483155659069125
+          },
+          "DOSpeak": {
+            "min": 1.0651066301778192e+20,
+            "max": 1.2835945553207375e+20,
+            "normalized_span": 0.05487219212337546
+          },
+          "DonorConc": {
+            "min": 16341605127841.74,
+            "max": 29878417782229.727,
+            "normalized_span": 0.26208632880397154
+          },
+          "DonorEmid": {
+            "min": 0.03441875018925507,
+            "max": 0.1326197484602628,
+            "normalized_span": 0.5455825203318752
+          },
+          "DonorEsig": {
+            "min": 0.0977192907570004,
+            "max": 0.19189559822105245,
+            "normalized_span": 0.5232256502019043
+          },
+          "bandtailconc": {
+            "min": 4.034255043638872e+19,
+            "max": 3.6504167703795257e+20,
+            "normalized_span": 0.5388927206016827
+          },
+          "bandtailwidth": {
+            "min": 0.05785225766523387,
+            "max": 0.25669443053494617,
+            "normalized_span": 0.7954528054245708
+          }
+        }
+      },
+      "target": 16872,
+      "scenario": "random",
+      "barrier_eV": 0.047881034694484015
+    }
+  ]
+}

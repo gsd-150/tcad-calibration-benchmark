@@ -1,0 +1,79 @@
+{
+  "profile": "pilot",
+  "source_commit": "908a185c6dca960c1c7be411957a174d902a2193",
+  "dataset_sha256": "5fb0621f5f05cb69d6ff253e575bc496741e9d6eed6dfdbba6244ab77cac1269",
+  "config_sha256": "f347ab4e8bf1be1aa7ded583f051125d101e5df28c2d69dd78345c7275e7caad",
+  "config": {
+    "dataset": "data/bennett_8d.npz",
+    "reference_scale_floor": 5e-11,
+    "acceptance_tolerance": 0.04,
+    "methods": [
+      "sobol",
+      "scalar_gp",
+      "curve_gp"
+    ],
+    "gp": {
+      "matern_length_scales": [
+        0.2,
+        0.35,
+        0.6,
+        1.0,
+        1.6,
+        2.6
+      ],
+      "normalized_noise_variance": 1e-06,
+      "output_covariance_shrinkage": 0.1
+    },
+    "curve_gp": {
+      "pca_variance_fraction": 0.99,
+      "pca_max_components": 6,
+      "posterior_draws": 128,
+      "query_chunk": 256
+    },
+    "diagnostics": {
+      "best_candidates_to_compare": 64,
+      "near_best_tolerance": 0.02,
+      "curve_pair_tolerance": 0.02,
+      "parameter_pair_distance": 0.3
+    },
+    "profiles": {
+      "smoke": {
+        "split": "dev",
+        "target_count": 1,
+        "initial": 8,
+        "budget": 12,
+        "seeds": [
+          11
+        ]
+      },
+      "pilot": {
+        "split": "dev",
+        "target_count": 2,
+        "initial": 32,
+        "budget": 64,
+        "seeds": [
+          11
+        ]
+      },
+      "formal": {
+        "split": "test",
+        "target_count": 20,
+        "initial": 32,
+        "budget": 64,
+        "seeds": [
+          11,
+          23,
+          37
+        ]
+      }
+    }
+  },
+  "pool_size": 4096,
+  "targets": [
+    10820,
+    16872
+  ],
+  "python": "3.14.0",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0"
+}

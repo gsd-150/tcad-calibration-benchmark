@@ -1,0 +1,41 @@
+{
+  "description": "Synthetic evaluation example with 1% and 5% relative curve errors.",
+  "status": "ok",
+  "candidate_id": "example-001",
+  "x_unit": "V",
+  "y_unit": "A_per_um",
+  "curves": [
+    {
+      "id": "transfer_low",
+      "condition": {
+        "drain_V": 0.1
+      },
+      "x": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.01e-06
+      ]
+    },
+    {
+      "id": "transfer_high",
+      "condition": {
+        "drain_V": 1.0
+      },
+      "x": [
+        0.0,
+        0.5,
+        1.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.05e-05
+      ]
+    }
+  ]
+}

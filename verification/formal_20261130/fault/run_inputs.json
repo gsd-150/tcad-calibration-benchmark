@@ -1,0 +1,134 @@
+{
+  "profile": "formal",
+  "source_commit": "908a185c6dca960c1c7be411957a174d902a2193",
+  "dataset_sha256": "5fb0621f5f05cb69d6ff253e575bc496741e9d6eed6dfdbba6244ab77cac1269",
+  "config_sha256": "355c9f669d2dfcff327cdbdf60e26d9606fb9a20d5f77b7f95a11757c2a362d6",
+  "source_sha256": {
+    "curves.py": "467f03e1b0c78d4a84cd7c2dc71ba4257b5402d5e3c601db25492504c6fb53df",
+    "calibration_analysis.py": "570e87a948ab49adfbda2a3b503d356e01b22325919305a2d57a75f551e1bc47",
+    "optimizers.py": "1464afd2f14c80c41500720fe34fce520d02e8f3a9db9a175614820fc07d3b02",
+    "prepare_data.py": "fdd8618a91e1b1966e8a7fa9de60413ef6e85f1dc108de79bc3cafb885d187d8",
+    "run_benchmark.py": "d7a1321e2e8213e08a9cc91cc4f2d557e17db3ff9a9702142e2c15ff1b191ac6",
+    "score_evaluation.py": "b07cd8922b9831be7baa367dbbcf538b0f242bb0caceaafbf21948c4b307f020",
+    "fault_replay.py": "ab35a2985aead2add4df9857f28d282b7f6a867994389b6304dbbaef838c40d9",
+    "run_fault_benchmark.py": "049ef6e4df7cdc044ac3f2ccbe4202ee22daae25ea002c1c40a431cd020a8116"
+  },
+  "config": {
+    "dataset": "data/bennett_8d.npz",
+    "reference_scale_floor": 5e-11,
+    "acceptance_tolerance": 0.04,
+    "methods": [
+      "sobol",
+      "scalar_gp",
+      "curve_gp"
+    ],
+    "gp": {
+      "matern_length_scales": [
+        0.2,
+        0.35,
+        0.6,
+        1.0,
+        1.6,
+        2.6
+      ],
+      "normalized_noise_variance": 1e-06,
+      "output_covariance_shrinkage": 0.1
+    },
+    "curve_gp": {
+      "pca_variance_fraction": 0.99,
+      "pca_max_components": 6,
+      "posterior_draws": 128,
+      "query_chunk": 256
+    },
+    "diagnostics": {
+      "near_best_tolerance": 0.02,
+      "curve_pair_tolerance": 0.02,
+      "parameter_pair_distance": 0.3
+    },
+    "faults": {
+      "masked_candidates": 614,
+      "minimum_valid_initial": 8,
+      "truncated_high_bias_points": 24
+    },
+    "profiles": {
+      "smoke": {
+        "split": "dev",
+        "target_count": 1,
+        "initial": 8,
+        "budget": 12,
+        "seeds": [
+          11
+        ]
+      },
+      "pilot": {
+        "split": "dev",
+        "target_count": 2,
+        "initial": 32,
+        "budget": 64,
+        "seeds": [
+          11
+        ]
+      },
+      "formal": {
+        "split": "test",
+        "target_count": 20,
+        "initial": 32,
+        "budget": 64,
+        "seeds": [
+          11,
+          23,
+          37
+        ]
+      }
+    }
+  },
+  "acceptance_roundoff": 1e-12,
+  "pool_size": 4096,
+  "targets": [
+    25546,
+    25260,
+    25512,
+    25257,
+    25204,
+    25078,
+    25567,
+    25077,
+    25249,
+    25838,
+    25613,
+    25149,
+    25130,
+    25978,
+    25510,
+    25847,
+    25007,
+    25141,
+    25083,
+    25985
+  ],
+  "python": "3.14.0",
+  "numpy": "2.4.6",
+  "scipy": "1.18.0",
+  "fault_mask_sha256": "8a666a1eafee4e1c153733f900975de1f42b19bf031b8e76d5fcb3edf96d0f78",
+  "methods": [
+    "fixed_penalty",
+    "success_only",
+    "weighted_ei"
+  ],
+  "scenarios": [
+    "structured",
+    "random"
+  ],
+  "shared_valid_counts": {
+    "structured": {
+      "11": 27,
+      "23": 28,
+      "37": 28
+    },
+    "random": {
+      "11": 29,
+      "23": 26,
+      "37": 29
+    }
+  }
+}

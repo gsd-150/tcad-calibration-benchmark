@@ -1,0 +1,1865 @@
+{
+  "summary": {
+    "structured": {
+      "fixed_penalty": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.053514921519440886,
+          "48": 0.04591478381037038,
+          "64": 0.04134485756222281
+        },
+        "median_oracle_gap": 0.025312925896963163,
+        "number_reaching_tolerance": 1,
+        "rate_reaching_tolerance": 0.5,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 1,
+        "rate_reaching_tolerance_in_reachable_targets": 0.5,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": 54.0,
+        "median_invalid_attempts": 5.0,
+        "failure_counts": {
+          "solver_failed": 4,
+          "truncated_high_bias": 4,
+          "missing_high_bias": 2
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 24.50069991957493,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.05892843302797823,
+              "chi0": 0.04900776859477102,
+              "DOSpeak": 0.14894580159916015,
+              "DonorConc": 0.4626909276501161,
+              "DonorEmid": 0.3456474660495868,
+              "DonorEsig": 0.5524278999874674,
+              "bandtailconc": 0.1516445477085087,
+              "bandtailwidth": 0.29449224712191624
+            }
+          }
+        }
+      },
+      "success_only": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.053514921519440886,
+          "48": 0.0377628684071748,
+          "64": 0.0377628684071748
+        },
+        "median_oracle_gap": 0.021730936741915154,
+        "number_reaching_tolerance": 1,
+        "rate_reaching_tolerance": 0.5,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 1,
+        "rate_reaching_tolerance_in_reachable_targets": 0.5,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": 48.0,
+        "median_invalid_attempts": 6.0,
+        "failure_counts": {
+          "solver_failed": 4,
+          "truncated_high_bias": 6,
+          "missing_high_bias": 2
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 60.63643472926916,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.08483581132664281,
+              "chi0": 0.12128863140149498,
+              "DOSpeak": 0.021966579621204574,
+              "DonorConc": 0.4250810238747702,
+              "DonorEmid": 0.33977631756749466,
+              "DonorEsig": 0.5758643108354593,
+              "bandtailconc": 0.26119166329983345,
+              "bandtailwidth": 0.2605055380828335
+            }
+          }
+        }
+      },
+      "weighted_ei": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.053514921519440886,
+          "48": 0.0377628684071748,
+          "64": 0.0377628684071748
+        },
+        "median_oracle_gap": 0.021730936741915154,
+        "number_reaching_tolerance": 1,
+        "rate_reaching_tolerance": 0.5,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 1,
+        "rate_reaching_tolerance_in_reachable_targets": 0.5,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": 41.0,
+        "median_invalid_attempts": 5.0,
+        "failure_counts": {
+          "solver_failed": 4,
+          "truncated_high_bias": 4,
+          "missing_high_bias": 2
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 60.63643472926916,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.08483581132664281,
+              "chi0": 0.12128863140149498,
+              "DOSpeak": 0.021966579621204574,
+              "DonorConc": 0.4250810238747702,
+              "DonorEmid": 0.33977631756749466,
+              "DonorEsig": 0.5758643108354593,
+              "bandtailconc": 0.26119166329983345,
+              "bandtailwidth": 0.2605055380828335
+            }
+          }
+        }
+      },
+      "extreme_penalty": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.053514921519440886,
+          "48": 0.053514921519440886,
+          "64": 0.053514921519440886
+        },
+        "median_oracle_gap": 0.03748298985418124,
+        "number_reaching_tolerance": 0,
+        "rate_reaching_tolerance": 0.0,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 0,
+        "rate_reaching_tolerance_in_reachable_targets": 0.0,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": null,
+        "median_invalid_attempts": 5.0,
+        "failure_counts": {
+          "solver_failed": 4,
+          "truncated_high_bias": 4,
+          "missing_high_bias": 2
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 30.093527542609078,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.1284093151805178,
+              "chi0": 0.060194877650423584,
+              "DOSpeak": 0.2863240537302946,
+              "DonorConc": 0.3192787748546634,
+              "DonorEmid": 0.2122577876704898,
+              "DonorEsig": 0.327470504849666,
+              "bandtailconc": 0.36944496180098696,
+              "bandtailwidth": 0.3463798670752809
+            }
+          }
+        }
+      }
+    },
+    "random": {
+      "fixed_penalty": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.06436297721190619,
+          "48": 0.05322718748526479,
+          "64": 0.033157617206265255
+        },
+        "median_oracle_gap": 0.01712568554100561,
+        "number_reaching_tolerance": 1,
+        "rate_reaching_tolerance": 0.5,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 1,
+        "rate_reaching_tolerance_in_reachable_targets": 0.5,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": 50.0,
+        "median_invalid_attempts": 7.5,
+        "failure_counts": {
+          "truncated_high_bias": 8,
+          "missing_high_bias": 5,
+          "solver_failed": 2
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 35.266431729292336,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.05362182624296319,
+              "chi0": 0.07054203067772746,
+              "DOSpeak": 0.06333973540629245,
+              "DonorConc": 0.37136002657862416,
+              "DonorEmid": 0.25940015490280366,
+              "DonorEsig": 0.3269536670791193,
+              "bandtailconc": 0.06029001137691328,
+              "bandtailwidth": 0.16392724051426014
+            }
+          }
+        }
+      },
+      "success_only": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.06436297721190619,
+          "48": 0.05321027178149011,
+          "64": 0.04695316359879766
+        },
+        "median_oracle_gap": 0.030921231933538018,
+        "number_reaching_tolerance": 0,
+        "rate_reaching_tolerance": 0.0,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 0,
+        "rate_reaching_tolerance_in_reachable_targets": 0.0,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": null,
+        "median_invalid_attempts": 9.0,
+        "failure_counts": {
+          "truncated_high_bias": 8,
+          "missing_high_bias": 9,
+          "solver_failed": 1
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 70.46162080519159,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.09587536441051114,
+              "chi0": 0.14094155752972642,
+              "DOSpeak": 0.04123618559253378,
+              "DonorConc": 0.4828573675213444,
+              "DonorEmid": 0.06643542029877353,
+              "DonorEsig": 0.3557656755584393,
+              "bandtailconc": 0.18753917136558326,
+              "bandtailwidth": 0.1938736138590909
+            }
+          }
+        }
+      },
+      "weighted_ei": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.06436297721190619,
+          "48": 0.05321027178149011,
+          "64": 0.03560375519314499
+        },
+        "median_oracle_gap": 0.01957182352788534,
+        "number_reaching_tolerance": 1,
+        "rate_reaching_tolerance": 0.5,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 1,
+        "rate_reaching_tolerance_in_reachable_targets": 0.5,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": 64.0,
+        "median_invalid_attempts": 8.5,
+        "failure_counts": {
+          "truncated_high_bias": 8,
+          "missing_high_bias": 8,
+          "solver_failed": 1
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 92.99034975699306,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.1099428273987112,
+              "chi0": 0.1860048715913012,
+              "DOSpeak": 0.18713205007240102,
+              "DonorConc": 0.2993285836336856,
+              "DonorEmid": 0.18680251535039427,
+              "DonorEsig": 0.09180518743340987,
+              "bandtailconc": 0.4655705751080327,
+              "bandtailwidth": 0.0916863752252678
+            }
+          }
+        }
+      },
+      "extreme_penalty": {
+        "runs": 2,
+        "targets": 2,
+        "median_best_loss": {
+          "32": 0.06436297721190619,
+          "48": 0.06436297721190619,
+          "64": 0.06436297721190619
+        },
+        "median_oracle_gap": 0.04833104554664654,
+        "number_reaching_tolerance": 0,
+        "rate_reaching_tolerance": 0.0,
+        "reachable_targets": 2,
+        "runs_with_reachable_target": 2,
+        "number_reaching_tolerance_in_reachable_targets": 0,
+        "rate_reaching_tolerance_in_reachable_targets": 0.0,
+        "runs_without_valid_result": 0,
+        "median_first_accepted_among_reached": null,
+        "median_invalid_attempts": 7.0,
+        "failure_counts": {
+          "truncated_high_bias": 6,
+          "missing_high_bias": 4,
+          "solver_failed": 4
+        },
+        "parameter_recovery_by_stratum": {
+          "barrier_at_most_35_meV": {
+            "targets": 0,
+            "runs_with_fit": 0,
+            "median_absolute_barrier_error_meV": null,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": null,
+              "chi0": null,
+              "DOSpeak": null,
+              "DonorConc": null,
+              "DonorEmid": null,
+              "DonorEsig": null,
+              "bandtailconc": null,
+              "bandtailwidth": null
+            }
+          },
+          "barrier_above_35_meV": {
+            "targets": 2,
+            "runs_with_fit": 2,
+            "median_absolute_barrier_error_meV": 41.49978014526923,
+            "median_absolute_normalized_parameter_errors": {
+              "mobility": 0.1494093459616841,
+              "chi0": 0.08301034781738237,
+              "DOSpeak": 0.06705143352195386,
+              "DonorConc": 0.5993087478599637,
+              "DonorEmid": 0.13022318205460287,
+              "DonorEsig": 0.3054330938239847,
+              "bandtailconc": 0.32209631511158476,
+              "bandtailwidth": 0.2163348598189183
+            }
+          }
+        }
+      }
+    }
+  },
+  "paired_comparisons": {
+    "structured": {
+      "weighted_ei_minus_success_only": {
+        "best_loss": {
+          "median_delta": 0.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.0,
+            "16872": 0.0
+          }
+        },
+        "invalid_attempts": {
+          "median_delta": -1.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": -2.0,
+            "16872": 0.0
+          }
+        },
+        "passed": {
+          "median_delta": 0.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.0,
+            "16872": 0.0
+          }
+        }
+      },
+      "weighted_ei_minus_fixed_penalty": {
+        "best_loss": {
+          "median_delta": -0.003581989155048008,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": -0.007163978310096016,
+            "16872": 0.0
+          }
+        },
+        "invalid_attempts": {
+          "median_delta": 0.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.0,
+            "16872": 0.0
+          }
+        },
+        "passed": {
+          "median_delta": 0.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.0,
+            "16872": 0.0
+          }
+        }
+      },
+      "fixed_penalty_minus_success_only": {
+        "best_loss": {
+          "median_delta": 0.003581989155048008,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.007163978310096016,
+            "16872": 0.0
+          }
+        },
+        "invalid_attempts": {
+          "median_delta": -1.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": -2.0,
+            "16872": 0.0
+          }
+        },
+        "passed": {
+          "median_delta": 0.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.0,
+            "16872": 0.0
+          }
+        }
+      }
+    },
+    "random": {
+      "weighted_ei_minus_success_only": {
+        "best_loss": {
+          "median_delta": -0.011349408405652673,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.0,
+            "16872": -0.022698816811305346
+          }
+        },
+        "invalid_attempts": {
+          "median_delta": -0.5,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": -1.0,
+            "16872": 0.0
+          }
+        },
+        "passed": {
+          "median_delta": 0.5,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.0,
+            "16872": 1.0
+          }
+        }
+      },
+      "weighted_ei_minus_fixed_penalty": {
+        "best_loss": {
+          "median_delta": 0.0024461379868797335,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 0.027591092785064813,
+            "16872": -0.022698816811305346
+          }
+        },
+        "invalid_attempts": {
+          "median_delta": 1.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 1.0,
+            "16872": 1.0
+          }
+        },
+        "passed": {
+          "median_delta": 0.0,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": -1.0,
+            "16872": 1.0
+          }
+        }
+      },
+      "fixed_penalty_minus_success_only": {
+        "best_loss": {
+          "median_delta": -0.013795546392532406,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": -0.027591092785064813,
+            "16872": 0.0
+          }
+        },
+        "invalid_attempts": {
+          "median_delta": -1.5,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": -2.0,
+            "16872": -1.0
+          }
+        },
+        "passed": {
+          "median_delta": 0.5,
+          "paired_runs": 2,
+          "paired_targets": 2,
+          "target_deltas": {
+            "10820": 1.0,
+            "16872": 0.0
+          }
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "fixed_penalty",
+      "best_candidate": 18815,
+      "best_loss": 0.033663092034769644,
+      "per_curve": [
+        0.03340754595985896,
+        0.033663092034769644
+      ],
+      "oracle_gap": 0.016374480711915104,
+      "passed": true,
+      "first_accepted": 54,
+      "pool_accepted_count": 16,
+      "invalid_attempts": 5,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 2,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 1,
+        "parameters": {
+          "mobility": {
+            "min": 26.532126639378184,
+            "max": 26.532126639378184,
+            "normalized_span": 0.0
+          },
+          "chi0": {
+            "min": 4.950529970354525,
+            "max": 4.950529970354525,
+            "normalized_span": 0.0
+          },
+          "DOSpeak": {
+            "min": 1.4697742834470371e+20,
+            "max": 1.4697742834470371e+20,
+            "normalized_span": 0.0
+          },
+          "DonorConc": {
+            "min": 7782337362343.057,
+            "max": 7782337362343.057,
+            "normalized_span": 0.0
+          },
+          "DonorEmid": {
+            "min": 0.02449914571917139,
+            "max": 0.02449914571917139,
+            "normalized_span": 0.0
+          },
+          "DonorEsig": {
+            "min": 0.04761275235833137,
+            "max": 0.04761275235833137,
+            "normalized_span": 0.0
+          },
+          "bandtailconc": {
+            "min": 2.332077391442795e+20,
+            "max": 2.332077391442795e+20,
+            "normalized_span": 0.0
+          },
+          "bandtailwidth": {
+            "min": 0.16398572353517188,
+            "max": 0.16398572353517188,
+            "normalized_span": 0.0
+          }
+        }
+      },
+      "checkpoints": {
+        "32": 0.0580032199492058,
+        "48": 0.042802944531064785,
+        "64": 0.033663092034769644
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 26.532126639378184,
+        "chi0": 4.950529970354525,
+        "DOSpeak": 1.4697742834470371e+20,
+        "DonorConc": 7782337362343.057,
+        "DonorEmid": 0.02449914571917139,
+        "DonorEsig": 0.04761275235833137,
+        "bandtailconc": 2.332077391442795e+20,
+        "bandtailwidth": 0.16398572353517188
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 27.405482012013316,
+      "absolute_normalized_parameter_errors": [
+        0.08903123438263594,
+        0.05481808785388398,
+        0.25902340434683757,
+        0.5172412492431224,
+        0.6162446152967187,
+        0.5697682359042009,
+        0.22804391728314666,
+        0.30593663642524127
+      ],
+      "selection_seconds": 0.20852640000521205
+    },
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "success_only",
+      "best_candidate": 16387,
+      "best_loss": 0.026499113724673628,
+      "per_curve": [
+        0.020956083378619834,
+        0.026499113724673628
+      ],
+      "oracle_gap": 0.009210502401819087,
+      "passed": true,
+      "first_accepted": 48,
+      "pool_accepted_count": 16,
+      "invalid_attempts": 7,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 4,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 1,
+        "parameters": {
+          "mobility": {
+            "min": 24.770739455810077,
+            "max": 24.770739455810077,
+            "normalized_span": 0.0
+          },
+          "chi0": {
+            "min": 4.82344753671111,
+            "max": 4.82344753671111,
+            "normalized_span": 0.0
+          },
+          "DOSpeak": {
+            "min": 5.987523545639201e+19,
+            "max": 5.987523545639201e+19,
+            "normalized_span": 0.0
+          },
+          "DonorConc": {
+            "min": 9253864415354.576,
+            "max": 9253864415354.576,
+            "normalized_span": 0.0
+          },
+          "DonorEmid": {
+            "min": 0.026612676195140614,
+            "max": 0.026612676195140614,
+            "normalized_span": 0.0
+          },
+          "DonorEsig": {
+            "min": 0.03917603052322016,
+            "max": 0.03917603052322016,
+            "normalized_span": 0.0
+          },
+          "bandtailconc": {
+            "min": 9.524289715904135e+19,
+            "max": 9.524289715904135e+19,
+            "normalized_span": 0.0
+          },
+          "bandtailwidth": {
+            "min": 0.1469941659520294,
+            "max": 0.1469941659520294,
+            "normalized_span": 0.0
+          }
+        }
+      },
+      "checkpoints": {
+        "32": 0.0580032199492058,
+        "48": 0.026499113724673628,
+        "64": 0.026499113724673628
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 24.770739455810077,
+        "chi0": 4.82344753671111,
+        "DOSpeak": 5.987523545639201e+19,
+        "DonorConc": 9253864415354.576,
+        "DonorEmid": 0.026612676195140614,
+        "DonorEsig": 0.03917603052322016,
+        "bandtailconc": 9.524289715904135e+19,
+        "bandtailwidth": 0.1469941659520294
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 99.67695163140178,
+      "absolute_normalized_parameter_errors": [
+        0.14084599097996509,
+        0.1993798134673319,
+        0.00506496039092641,
+        0.4420214416924307,
+        0.6045023183325344,
+        0.6166410576001847,
+        0.44713814846579614,
+        0.23796321834707576
+      ],
+      "selection_seconds": 0.17416890000822605
+    },
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "weighted_ei",
+      "best_candidate": 16387,
+      "best_loss": 0.026499113724673628,
+      "per_curve": [
+        0.020956083378619834,
+        0.026499113724673628
+      ],
+      "oracle_gap": 0.009210502401819087,
+      "passed": true,
+      "first_accepted": 41,
+      "pool_accepted_count": 16,
+      "invalid_attempts": 5,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 2,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 1,
+        "parameters": {
+          "mobility": {
+            "min": 24.770739455810077,
+            "max": 24.770739455810077,
+            "normalized_span": 0.0
+          },
+          "chi0": {
+            "min": 4.82344753671111,
+            "max": 4.82344753671111,
+            "normalized_span": 0.0
+          },
+          "DOSpeak": {
+            "min": 5.987523545639201e+19,
+            "max": 5.987523545639201e+19,
+            "normalized_span": 0.0
+          },
+          "DonorConc": {
+            "min": 9253864415354.576,
+            "max": 9253864415354.576,
+            "normalized_span": 0.0
+          },
+          "DonorEmid": {
+            "min": 0.026612676195140614,
+            "max": 0.026612676195140614,
+            "normalized_span": 0.0
+          },
+          "DonorEsig": {
+            "min": 0.03917603052322016,
+            "max": 0.03917603052322016,
+            "normalized_span": 0.0
+          },
+          "bandtailconc": {
+            "min": 9.524289715904135e+19,
+            "max": 9.524289715904135e+19,
+            "normalized_span": 0.0
+          },
+          "bandtailwidth": {
+            "min": 0.1469941659520294,
+            "max": 0.1469941659520294,
+            "normalized_span": 0.0
+          }
+        }
+      },
+      "checkpoints": {
+        "32": 0.0580032199492058,
+        "48": 0.026499113724673628,
+        "64": 0.026499113724673628
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 24.770739455810077,
+        "chi0": 4.82344753671111,
+        "DOSpeak": 5.987523545639201e+19,
+        "DonorConc": 9253864415354.576,
+        "DonorEmid": 0.026612676195140614,
+        "DonorEsig": 0.03917603052322016,
+        "bandtailconc": 9.524289715904135e+19,
+        "bandtailwidth": 0.1469941659520294
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 99.67695163140178,
+      "absolute_normalized_parameter_errors": [
+        0.14084599097996509,
+        0.1993798134673319,
+        0.00506496039092641,
+        0.4420214416924307,
+        0.6045023183325344,
+        0.6166410576001847,
+        0.44713814846579614,
+        0.23796321834707576
+      ],
+      "selection_seconds": 0.19397899998512003
+    },
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "extreme_penalty",
+      "best_candidate": 23517,
+      "best_loss": 0.0580032199492058,
+      "per_curve": [
+        0.0580032199492058,
+        0.057168340628282084
+      ],
+      "oracle_gap": 0.04071460862635126,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 16,
+      "invalid_attempts": 5,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 2,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.0580032199492058,
+        "48": 0.0580032199492058,
+        "64": 0.0580032199492058
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 21.80827021841421,
+        "chi0": 4.88453335108443,
+        "DOSpeak": 9.918490403240313e+18,
+        "DonorConc": 15062903738005.154,
+        "DonorEmid": 0.19832009876785592,
+        "DonorEsig": 0.17173897493332907,
+        "bandtailconc": 3.931112756859314e+19,
+        "bandtailwidth": 0.18992679012317126
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 38.59113725808161,
+      "absolute_normalized_parameter_errors": [
+        0.22799299868771505,
+        0.07719230596518911,
+        0.5337799086091065,
+        0.230416943652217,
+        0.3494652585385247,
+        0.11985344562859801,
+        0.6636447454681031,
+        0.4097118763319706
+      ],
+      "selection_seconds": 0.20061500000520027
+    },
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "random",
+      "method": "fixed_penalty",
+      "best_candidate": 527,
+      "best_loss": 0.01728861132285454,
+      "per_curve": [
+        0.017131190784709968,
+        0.01728861132285454
+      ],
+      "oracle_gap": 0.0,
+      "passed": true,
+      "first_accepted": 50,
+      "pool_accepted_count": 13,
+      "invalid_attempts": 8,
+      "failure_counts": {
+        "truncated_high_bias": 5,
+        "missing_high_bias": 2,
+        "solver_failed": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 1,
+        "parameters": {
+          "mobility": {
+            "min": 26.892911473397568,
+            "max": 26.892911473397568,
+            "normalized_span": 0.0
+          },
+          "chi0": {
+            "min": 4.97206143397396,
+            "max": 4.97206143397396,
+            "normalized_span": 0.0
+          },
+          "DOSpeak": {
+            "min": 4.519060940563336e+19,
+            "max": 4.519060940563336e+19,
+            "normalized_span": 0.0
+          },
+          "DonorConc": {
+            "min": 11851014111482.414,
+            "max": 11851014111482.414,
+            "normalized_span": 0.0
+          },
+          "DonorEmid": {
+            "min": 0.055546958789327375,
+            "max": 0.055546958789327375,
+            "normalized_span": 0.0
+          },
+          "DonorEsig": {
+            "min": 0.17155292184984872,
+            "max": 0.17155292184984872,
+            "normalized_span": 0.0
+          },
+          "bandtailconc": {
+            "min": 4.9211506179769106e+20,
+            "max": 4.9211506179769106e+20,
+            "normalized_span": 0.0
+          },
+          "bandtailwidth": {
+            "min": 0.0763091808293629,
+            "max": 0.0763091808293629,
+            "normalized_span": 0.0
+          }
+        }
+      },
+      "checkpoints": {
+        "32": 0.0796993313341364,
+        "48": 0.057427751880853604,
+        "64": 0.01728861132285454
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 26.892911473397568,
+        "chi0": 4.97206143397396,
+        "DOSpeak": 4.519060940563336e+19,
+        "DonorConc": 11851014111482.414,
+        "DonorEmid": 0.055546958789327375,
+        "DonorEsig": 0.17155292184984872,
+        "bandtailconc": 4.9211506179769106e+20,
+        "bandtailwidth": 0.0763091808293629
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 48.936945631448125,
+      "absolute_normalized_parameter_errors": [
+        0.07841802081260585,
+        0.09788661201979687,
+        0.08781127196110217,
+        0.33457944710013854,
+        0.44374999300315243,
+        0.11881977008750466,
+        0.04533484461995585,
+        0.044806623209929064
+      ],
+      "selection_seconds": 0.19921000000613276
+    },
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "random",
+      "method": "success_only",
+      "best_candidate": 17849,
+      "best_loss": 0.04487970410791935,
+      "per_curve": [
+        0.04487970410791935,
+        0.03999800467690292
+      ],
+      "oracle_gap": 0.027591092785064813,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 13,
+      "invalid_attempts": 10,
+      "failure_counts": {
+        "truncated_high_bias": 4,
+        "missing_high_bias": 5,
+        "solver_failed": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.0796993313341364,
+        "48": 0.05739392047330425,
+        "64": 0.04487970410791935
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 24.02018387700619,
+        "chi0": 4.803797164559265,
+        "DOSpeak": 7.065150019847882e+19,
+        "DonorConc": 7092196856899.151,
+        "DonorEmid": 0.12501153605506912,
+        "DonorEsig": 0.11840791351774946,
+        "bandtailconc": 1.7390461758740487e+20,
+        "bandtailwidth": 0.06133757747377343
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 119.32732378324661,
+      "absolute_normalized_parameter_errors": [
+        0.16292509714770176,
+        0.2386856657237948,
+        0.04360417233358482,
+        0.557574128985579,
+        0.05782052379509217,
+        0.1764437870461446,
+        0.2998331645972958,
+        0.10469936989959058
+      ],
+      "selection_seconds": 0.18302249999396736
+    },
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "random",
+      "method": "weighted_ei",
+      "best_candidate": 17849,
+      "best_loss": 0.04487970410791935,
+      "per_curve": [
+        0.04487970410791935,
+        0.03999800467690292
+      ],
+      "oracle_gap": 0.027591092785064813,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 13,
+      "invalid_attempts": 9,
+      "failure_counts": {
+        "truncated_high_bias": 4,
+        "missing_high_bias": 4,
+        "solver_failed": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.0796993313341364,
+        "48": 0.05739392047330425,
+        "64": 0.04487970410791935
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 24.02018387700619,
+        "chi0": 4.803797164559265,
+        "DOSpeak": 7.065150019847882e+19,
+        "DonorConc": 7092196856899.151,
+        "DonorEmid": 0.12501153605506912,
+        "DonorEsig": 0.11840791351774946,
+        "bandtailconc": 1.7390461758740487e+20,
+        "bandtailwidth": 0.06133757747377343
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 119.32732378324661,
+      "absolute_normalized_parameter_errors": [
+        0.16292509714770176,
+        0.2386856657237948,
+        0.04360417233358482,
+        0.557574128985579,
+        0.05782052379509217,
+        0.1764437870461446,
+        0.2998331645972958,
+        0.10469936989959058
+      ],
+      "selection_seconds": 0.19083079999836627
+    },
+    {
+      "target": 10820,
+      "seed": 11,
+      "scenario": "random",
+      "method": "extreme_penalty",
+      "best_candidate": 20544,
+      "best_loss": 0.0796993313341364,
+      "per_curve": [
+        0.0796993313341364,
+        0.07896348969835632
+      ],
+      "oracle_gap": 0.06241072001128185,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 13,
+      "invalid_attempts": 7,
+      "failure_counts": {
+        "truncated_high_bias": 3,
+        "missing_high_bias": 2,
+        "solver_failed": 2
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.0796993313341364,
+        "48": 0.0796993313341364,
+        "64": 0.0796993313341364
+      },
+      "reference_parameters": {
+        "mobility": 29.558648145549007,
+        "chi0": 4.923124488342512,
+        "DOSpeak": 6.091540330557204e+19,
+        "DonorConc": 25603835719286.777,
+        "DonorEmid": 0.13541882174629086,
+        "DonorEsig": 0.15016634189863495,
+        "bandtailconc": 5.922972987067938e+20,
+        "bandtailwidth": 0.08750965212980842
+      },
+      "best_parameters": {
+        "mobility": 20.38052308606973,
+        "chi0": 4.984528130805914,
+        "DOSpeak": 4.4064149359772975e+19,
+        "DonorConc": 4148574139085.181,
+        "DonorEmid": 0.10204884334238735,
+        "DonorEsig": 0.16380586998839605,
+        "bandtailconc": 5.789099582260166e+19,
+        "bandtailwidth": 0.1249111622006303
+      },
+      "nominal_barrier_meV": 86.87551165748798,
+      "absolute_barrier_error_meV": 61.40364246340191,
+      "absolute_normalized_parameter_errors": [
+        0.26999306025004766,
+        0.12282324629910668,
+        0.09523466819242499,
+        0.7904768896628175,
+        0.18539604730675086,
+        0.07577862357723542,
+        0.5689474520892988,
+        0.1496218618192454
+      ],
+      "selection_seconds": 0.2014597999950638
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "fixed_penalty",
+      "best_candidate": 12008,
+      "best_loss": 0.04902662308967597,
+      "per_curve": [
+        0.04902662308967597,
+        0.04882543662460047
+      ],
+      "oracle_gap": 0.03425137108201122,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 7,
+      "invalid_attempts": 5,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 2,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.04902662308967597
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 19.136687873096314,
+        "chi0": 4.983714883132652,
+        "DOSpeak": 4.3353101650790875e+19,
+        "DonorConc": 5809132118919.289,
+        "DonorEmid": 0.1759502015175209,
+        "DonorEsig": 0.09687417074160293,
+        "bandtailconc": 3.760841476978048e+19,
+        "bandtailwidth": 0.1482730048422229
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 21.595917827136546,
+      "absolute_normalized_parameter_errors": [
+        0.02882563167332053,
+        0.043197449335658056,
+        0.03886819885148274,
+        0.4081406060571098,
+        0.07505031680245489,
+        0.535087564070734,
+        0.07524517813387072,
+        0.2830478578185912
+      ],
+      "selection_seconds": 0.19741059999796562
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "success_only",
+      "best_candidate": 12008,
+      "best_loss": 0.04902662308967597,
+      "per_curve": [
+        0.04902662308967597,
+        0.04882543662460047
+      ],
+      "oracle_gap": 0.03425137108201122,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 7,
+      "invalid_attempts": 5,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 2,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.04902662308967597
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 19.136687873096314,
+        "chi0": 4.983714883132652,
+        "DOSpeak": 4.3353101650790875e+19,
+        "DonorConc": 5809132118919.289,
+        "DonorEmid": 0.1759502015175209,
+        "DonorEsig": 0.09687417074160293,
+        "bandtailconc": 3.760841476978048e+19,
+        "bandtailwidth": 0.1482730048422229
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 21.595917827136546,
+      "absolute_normalized_parameter_errors": [
+        0.02882563167332053,
+        0.043197449335658056,
+        0.03886819885148274,
+        0.4081406060571098,
+        0.07505031680245489,
+        0.535087564070734,
+        0.07524517813387072,
+        0.2830478578185912
+      ],
+      "selection_seconds": 0.17894159999559633
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "weighted_ei",
+      "best_candidate": 12008,
+      "best_loss": 0.04902662308967597,
+      "per_curve": [
+        0.04902662308967597,
+        0.04882543662460047
+      ],
+      "oracle_gap": 0.03425137108201122,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 7,
+      "invalid_attempts": 5,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 2,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.04902662308967597
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 19.136687873096314,
+        "chi0": 4.983714883132652,
+        "DOSpeak": 4.3353101650790875e+19,
+        "DonorConc": 5809132118919.289,
+        "DonorEmid": 0.1759502015175209,
+        "DonorEsig": 0.09687417074160293,
+        "bandtailconc": 3.760841476978048e+19,
+        "bandtailwidth": 0.1482730048422229
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 21.595917827136546,
+      "absolute_normalized_parameter_errors": [
+        0.02882563167332053,
+        0.043197449335658056,
+        0.03886819885148274,
+        0.4081406060571098,
+        0.07505031680245489,
+        0.535087564070734,
+        0.07524517813387072,
+        0.2830478578185912
+      ],
+      "selection_seconds": 0.19593350001014187
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "structured",
+      "method": "extreme_penalty",
+      "best_candidate": 12008,
+      "best_loss": 0.04902662308967597,
+      "per_curve": [
+        0.04902662308967597,
+        0.04882543662460047
+      ],
+      "oracle_gap": 0.03425137108201122,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 7,
+      "invalid_attempts": 5,
+      "failure_counts": {
+        "solver_failed": 2,
+        "truncated_high_bias": 2,
+        "missing_high_bias": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.04902662308967597
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 19.136687873096314,
+        "chi0": 4.983714883132652,
+        "DOSpeak": 4.3353101650790875e+19,
+        "DonorConc": 5809132118919.289,
+        "DonorEmid": 0.1759502015175209,
+        "DonorEsig": 0.09687417074160293,
+        "bandtailconc": 3.760841476978048e+19,
+        "bandtailwidth": 0.1482730048422229
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 21.595917827136546,
+      "absolute_normalized_parameter_errors": [
+        0.02882563167332053,
+        0.043197449335658056,
+        0.03886819885148274,
+        0.4081406060571098,
+        0.07505031680245489,
+        0.535087564070734,
+        0.07524517813387072,
+        0.2830478578185912
+      ],
+      "selection_seconds": 0.19677210000008927
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "random",
+      "method": "fixed_penalty",
+      "best_candidate": 12008,
+      "best_loss": 0.04902662308967597,
+      "per_curve": [
+        0.04902662308967597,
+        0.04882543662460047
+      ],
+      "oracle_gap": 0.03425137108201122,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 6,
+      "invalid_attempts": 7,
+      "failure_counts": {
+        "truncated_high_bias": 3,
+        "missing_high_bias": 3,
+        "solver_failed": 1
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.04902662308967597
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 19.136687873096314,
+        "chi0": 4.983714883132652,
+        "DOSpeak": 4.3353101650790875e+19,
+        "DonorConc": 5809132118919.289,
+        "DonorEmid": 0.1759502015175209,
+        "DonorEsig": 0.09687417074160293,
+        "bandtailconc": 3.760841476978048e+19,
+        "bandtailwidth": 0.1482730048422229
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 21.595917827136546,
+      "absolute_normalized_parameter_errors": [
+        0.02882563167332053,
+        0.043197449335658056,
+        0.03886819885148274,
+        0.4081406060571098,
+        0.07505031680245489,
+        0.535087564070734,
+        0.07524517813387072,
+        0.2830478578185912
+      ],
+      "selection_seconds": 0.19950709999829996
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "random",
+      "method": "success_only",
+      "best_candidate": 12008,
+      "best_loss": 0.04902662308967597,
+      "per_curve": [
+        0.04902662308967597,
+        0.04882543662460047
+      ],
+      "oracle_gap": 0.03425137108201122,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 6,
+      "invalid_attempts": 8,
+      "failure_counts": {
+        "truncated_high_bias": 4,
+        "missing_high_bias": 4
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.04902662308967597
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 19.136687873096314,
+        "chi0": 4.983714883132652,
+        "DOSpeak": 4.3353101650790875e+19,
+        "DonorConc": 5809132118919.289,
+        "DonorEmid": 0.1759502015175209,
+        "DonorEsig": 0.09687417074160293,
+        "bandtailconc": 3.760841476978048e+19,
+        "bandtailwidth": 0.1482730048422229
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 21.595917827136546,
+      "absolute_normalized_parameter_errors": [
+        0.02882563167332053,
+        0.043197449335658056,
+        0.03886819885148274,
+        0.4081406060571098,
+        0.07505031680245489,
+        0.535087564070734,
+        0.07524517813387072,
+        0.2830478578185912
+      ],
+      "selection_seconds": 0.18187140000009094
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "random",
+      "method": "weighted_ei",
+      "best_candidate": 6747,
+      "best_loss": 0.026327806278370627,
+      "per_curve": [
+        0.02615038959916081,
+        0.026327806278370627
+      ],
+      "oracle_gap": 0.01155255427070587,
+      "passed": true,
+      "first_accepted": 64,
+      "pool_accepted_count": 6,
+      "invalid_attempts": 8,
+      "failure_counts": {
+        "truncated_high_bias": 4,
+        "missing_high_bias": 4
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 1,
+        "parameters": {
+          "mobility": {
+            "min": 20.093104563626962,
+            "max": 20.093104563626962,
+            "normalized_span": 0.0
+          },
+          "chi0": {
+            "min": 4.895465589574776,
+            "max": 4.895465589574776,
+            "normalized_span": 0.0
+          },
+          "DOSpeak": {
+            "min": 1.1693261779734631e+20,
+            "max": 1.1693261779734631e+20,
+            "normalized_span": 0.0
+          },
+          "DonorConc": {
+            "min": 16341605127841.74,
+            "max": 16341605127841.74,
+            "normalized_span": 0.0
+          },
+          "DonorEmid": {
+            "min": 0.1326197484602628,
+            "max": 0.1326197484602628,
+            "normalized_span": 0.0
+          },
+          "DonorEsig": {
+            "min": 0.19189559822105245,
+            "max": 0.19189559822105245,
+            "normalized_span": 0.0
+          },
+          "bandtailconc": {
+            "min": 3.6504167703795257e+20,
+            "max": 3.6504167703795257e+20,
+            "normalized_span": 0.0
+          },
+          "bandtailwidth": {
+            "min": 0.05785225766523387,
+            "max": 0.05785225766523387,
+            "normalized_span": 0.0
+          }
+        }
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.026327806278370627
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 20.093104563626962,
+        "chi0": 4.895465589574776,
+        "DOSpeak": 1.1693261779734631e+20,
+        "DonorConc": 16341605127841.74,
+        "DonorEmid": 0.1326197484602628,
+        "DonorEsig": 0.19189559822105245,
+        "bandtailconc": 3.6504167703795257e+20,
+        "bandtailwidth": 0.05785225766523387
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 66.65337573073948,
+      "absolute_normalized_parameter_errors": [
+        0.05696055764972063,
+        0.1333240774588076,
+        0.3306599278112172,
+        0.04108303828179216,
+        0.31578450690569637,
+        0.007166587820675141,
+        0.6313079856187696,
+        0.07867338055094503
+      ],
+      "selection_seconds": 0.1898602000073879
+    },
+    {
+      "target": 16872,
+      "seed": 11,
+      "scenario": "random",
+      "method": "extreme_penalty",
+      "best_candidate": 12008,
+      "best_loss": 0.04902662308967597,
+      "per_curve": [
+        0.04902662308967597,
+        0.04882543662460047
+      ],
+      "oracle_gap": 0.03425137108201122,
+      "passed": false,
+      "first_accepted": null,
+      "pool_accepted_count": 6,
+      "invalid_attempts": 7,
+      "failure_counts": {
+        "truncated_high_bias": 3,
+        "missing_high_bias": 2,
+        "solver_failed": 2
+      },
+      "observed_accepted_parameter_ranges": {
+        "count": 0,
+        "parameters": {}
+      },
+      "checkpoints": {
+        "32": 0.04902662308967597,
+        "48": 0.04902662308967597,
+        "64": 0.04902662308967597
+      },
+      "reference_parameters": {
+        "mobility": 18.156791381789457,
+        "chi0": 4.962118965305516,
+        "DOSpeak": 3.79856843090414e+19,
+        "DonorConc": 14866726402772.285,
+        "DonorEmid": 0.18945872819479292,
+        "DonorEsig": 0.19318552500084163,
+        "bandtailconc": 2.7651495221374726e+19,
+        "bandtailwidth": 0.07751852300376134
+      },
+      "best_parameters": {
+        "mobility": 19.136687873096314,
+        "chi0": 4.983714883132652,
+        "DOSpeak": 4.3353101650790875e+19,
+        "DonorConc": 5809132118919.289,
+        "DonorEmid": 0.1759502015175209,
+        "DonorEsig": 0.09687417074160293,
+        "bandtailconc": 3.760841476978048e+19,
+        "bandtailwidth": 0.1482730048422229
+      },
+      "nominal_barrier_meV": 47.881034694484015,
+      "absolute_barrier_error_meV": 21.595917827136546,
+      "absolute_normalized_parameter_errors": [
+        0.02882563167332053,
+        0.043197449335658056,
+        0.03886819885148274,
+        0.4081406060571098,
+        0.07505031680245489,
+        0.535087564070734,
+        0.07524517813387072,
+        0.2830478578185912
+      ],
+      "selection_seconds": 0.19844089999605785
+    }
+  ]
+}

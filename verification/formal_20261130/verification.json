@@ -1,0 +1,30 @@
+{
+  "clean": {
+    "runs": 180,
+    "attempts": 11520,
+    "audits": 60,
+    "invalid_attempts": {},
+    "reachable_targets": {
+      "clean": 14
+    }
+  },
+  "fault": {
+    "runs": 360,
+    "attempts": 23040,
+    "audits": 40,
+    "invalid_attempts": {
+      "random / missing_high_bias": 509,
+      "random / solver_failed": 607,
+      "random / truncated_high_bias": 552,
+      "structured / missing_high_bias": 388,
+      "structured / solver_failed": 344,
+      "structured / truncated_high_bias": 387
+    },
+    "reachable_targets": {
+      "random": 14,
+      "structured": 13
+    }
+  },
+  "shared_designs_checked": 60,
+  "dataset_sha256": "5fb0621f5f05cb69d6ff253e575bc496741e9d6eed6dfdbba6244ab77cac1269"
+}

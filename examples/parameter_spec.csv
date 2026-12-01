@@ -1,0 +1,9 @@
+name,meaning,unit,lower,upper,initial,scale,solver_binding
+mobility,Carrier mobility,cm^2/(V*s),1.003455757847471,34.997385272106754,,linear,
+chi0,Semiconductor electron affinity,eV,4.500006569869669,4.999941592869044,,linear,
+DOSpeak,Effective density of states,cm^-3,5.003676446673033e18,1.4999630438136316e20,,log10,
+DonorConc,Peak Gaussian donor density,cm^-2/eV,3000314590463.8203,29996966444524.26,,log10,
+DonorEmid,Gaussian donor energy center,eV,0.020002988237292112,0.1999959216825802,,linear,
+DonorEsig,Gaussian donor energy width,eV,0.02000631013555014,0.19999807358925498,,linear,
+bandtailconc,Peak exponential acceptor density,cm^-3/eV,1.0070527944149578e19,5.999773494880407e20,,log10,
+bandtailwidth,Exponential acceptor energy width,eV,0.05001834595313372,0.29999191008379367,,linear,

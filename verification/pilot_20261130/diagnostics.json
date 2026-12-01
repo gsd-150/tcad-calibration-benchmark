@@ -1,0 +1,87 @@
+{
+  "split_counts": {
+    "dev": 6,
+    "pool": 4096,
+    "test": 20
+  },
+  "tasks": [
+    {
+      "oracle_candidate": 527,
+      "oracle_loss": 0.01728861132285454,
+      "oracle_per_curve": [
+        0.017131190784709968,
+        0.01728861132285454
+      ],
+      "mean_score_best_candidate": 527,
+      "mean_score_best_per_curve": [
+        0.017131190784709968,
+        0.01728861132285454
+      ],
+      "mean_pass_max_fail_count": 3,
+      "per_curve_tolerance": 0.04,
+      "near_best_count_checked": 14,
+      "similar_curve_different_parameter_pair": {
+        "candidate_ids": [
+          20241,
+          17135
+        ],
+        "normalized_parameter_linf": 0.8240859936319679,
+        "normalized_curve_distance": 0.016941387197446423,
+        "losses": [
+          0.030732511460141512,
+          0.03338157072069761
+        ]
+      },
+      "pca": {
+        "components": 2,
+        "initial_explained_variance": 0.9927028347449552,
+        "top_count": 20,
+        "top_rank_overlap": 17,
+        "reconstructed_best_candidate": 16387,
+        "reconstructed_best_actual_loss": 0.026499113724673628
+      },
+      "target": 10820,
+      "seed": 11,
+      "barrier_eV": 0.08687551165748797
+    },
+    {
+      "oracle_candidate": 24751,
+      "oracle_loss": 0.014775252007664757,
+      "oracle_per_curve": [
+        0.014775252007664757,
+        0.014677783700731622
+      ],
+      "mean_score_best_candidate": 24751,
+      "mean_score_best_per_curve": [
+        0.014775252007664757,
+        0.014677783700731622
+      ],
+      "mean_pass_max_fail_count": 0,
+      "per_curve_tolerance": 0.04,
+      "near_best_count_checked": 5,
+      "similar_curve_different_parameter_pair": {
+        "candidate_ids": [
+          24751,
+          1976
+        ],
+        "normalized_parameter_linf": 0.36207208193396057,
+        "normalized_curve_distance": 0.009969599555489518,
+        "losses": [
+          0.014775252007664757,
+          0.022127575631903772
+        ]
+      },
+      "pca": {
+        "components": 2,
+        "initial_explained_variance": 0.9927009976880808,
+        "top_count": 20,
+        "top_rank_overlap": 18,
+        "reconstructed_best_candidate": 23129,
+        "reconstructed_best_actual_loss": 0.019019199067088342
+      },
+      "target": 16872,
+      "seed": 11,
+      "barrier_eV": 0.047881034694484015
+    }
+  ]
+}
