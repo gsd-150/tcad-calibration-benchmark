@@ -1,14 +1,10 @@
 # 8-Parameter TCAD Calibration Benchmark
 
-Offline benchmark for comparing equal-budget sampling strategies, fault-tolerant Bayesian optimization, dual-scale transfer-curve scoring, and parameter identifiability on precomputed 8-parameter transistor transfer curves.
+Given two transistor transfer curves at different drain biases, how closely can a search method fit both in 64 tries? Each method starts with the same 32 samples and gets 32 more queries to choose among precomputed combinations of eight device parameters.
 
-Given two reference $I_D$–$V_G$ curves ($V_{DS} = 0.1\text{ V}$ and $1.0\text{ V}$) and a fixed query budget (32 shared initial samples + 32 sequential proposals), the benchmark evaluates:
+The first experiment compares Sobol sampling with two Bayesian search methods. The second introduces failed runs, missing curves, and incomplete sweeps. Each failed query still uses one of the 64 tries. A smaller experiment scores the on-state and subthreshold regions separately to see where a good overall fit can hide a poor one.
 
-1. **Clean-Curve Calibration (`run_benchmark.py`)**: Sobol sampling vs. scalar-loss GP+EI vs. PCA multi-output curve GP+EI across 20 test targets x 3 random seeds (180 runs).
-2. **Fault-Injected Calibration (`run_fault_benchmark.py`, `fault_replay.py`)**: fixed-penalty GP+EI vs. valid-only GP+EI vs. feasibility-weighted EI under 15% structured and equal-rate random faults across 20 targets x 3 seeds (360 runs).
-3. **Dual-Scale Windowed Scoring (`score_evaluation.py`, `run_windowed_pilot.py`)**: enforcing separate linear on-state relative RMSE (`<= 4%`) and subthreshold $\log_{10}$ RMSE (`<= 0.15` decade) windows alongside strict curve contract checks.
-
-> Data note: all experiments operate offline on precomputed Sentaurus curves derived from the public Bennett 8D dataset (pinned commit `908a185c6dca960c1c7be411957a174d902a2193`, MIT license in [data/LICENSE.bennett.txt](data/LICENSE.bennett.txt)). Live TCAD scheduling is outside the scope of this offline benchmark.
+All runs use precomputed Sentaurus curves from the Bennett 8D dataset at commit `908a185c6dca960c1c7be411957a174d902a2193`. You can reproduce the comparisons offline. [Dataset license](data/LICENSE.bennett.txt)
 
 ## Key Results (540 Formal Runs, 34,560 Evaluations)
 
