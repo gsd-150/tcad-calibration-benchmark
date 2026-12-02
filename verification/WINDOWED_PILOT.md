@@ -1,6 +1,8 @@
 # Dual-Scale Windowed Scoring Pilot
 
-Offline evaluation of dual-scale transfer-curve scoring (separate linear on-state and $\log_{10}$ subthreshold windows across both drain biases) archived in `verification/windowed_pilot_20261130/`.
+A candidate can fit a transistor’s overall transfer curve and still miss the current at low gate voltages. On development target `10820`, for example, candidate `527` had only 1.729% whole-curve error. Its subthreshold error exceeded 0.37 decades at both drain biases, well above the 0.15-decade tolerance used here.
+
+This pilot scores the on-state and subthreshold regions separately, then checks whether a candidate passes in both regions at both biases. The two-target search results and the exploratory check on the larger pool are reported separately below. The archived run is in `verification/windowed_pilot_20261130/`.
 
 ## Scoring Policy
 

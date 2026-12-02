@@ -1,6 +1,8 @@
 # Formal Benchmark Results (8-Parameter TCAD Calibration)
 
-Summary of the formal offline evaluation archived under `verification/formal_20261130/` (540 method runs, 34,560 candidate evaluations across clean and fault-injected scenarios).
+Each search had 64 queries to find an eight-parameter transistor model that fit both reference curves. With complete curves, the curve-based GP met the 4% error threshold in 16 of 60 runs, compared with 12 for the scalar GP and 10 for Sobol sampling.
+
+When failures clustered in one region of parameter space, weighting queries by their estimated chance of success saved 129 invalid queries across 60 runs. It also reduced the number of acceptable fits from 13 to 8 compared with the valid-only method. The tables below cover all 540 runs and 34,560 queries. The archived inputs and results are in `verification/formal_20261130/`.
 
 ## Experimental Setup
 

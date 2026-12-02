@@ -1,6 +1,8 @@
 # Fault Injection and Parameter Identifiability Protocol
 
-Protocol specification for [run_fault_benchmark.py](../run_fault_benchmark.py), [fault_replay.py](../fault_replay.py), and the offline parameter diagnostics in [run_benchmark.py](../run_benchmark.py).
+A calibration run has 64 queries. A failed solver run, a missing drain-bias curve, or a sweep that stops early spends one of them. To compare how search methods handle these failures, every method encounters the same faults when it queries the same candidate.
+
+[run_fault_benchmark.py](../run_fault_benchmark.py) runs the comparison. [fault_replay.py](../fault_replay.py) supplies the faulty returns and checks how the scorer handles them. A separate analysis looks for different parameter combinations that fit the same pair of reference curves. [Calibration and parameter diagnostics](../run_benchmark.py)
 
 ## 1. Deterministic 15% Fault Masks
 
