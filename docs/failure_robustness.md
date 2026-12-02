@@ -6,14 +6,14 @@ A calibration run has 64 queries. A failed solver run, a missing drain-bias curv
 
 ## 1. Deterministic 15% Fault Masks
 
-Both fault scenarios corrupt exactly `614 / 4,096` (~15%) pool candidates with fixed, precomputed masks shared across methods, targets, and seeds:
+Both scenarios mark exactly 614 of the 4,096 candidates, about 15%. Once chosen, those candidates stay fixed across methods, targets, and random seeds. The scenarios differ in where the failures occur.
 
 | Scenario | Selection Rule | Purpose |
 |---|---|---|
 | Structured | Top 614 candidates ranked by $u_{\text{mobility}} + 0.6(1 - u_{\text{chi0}}) + 0.4\,u_{\text{bandtailwidth}}$ (ID ascending tie-break) | Tests whether modeling regional failure probability reduces invalid queries |
 | Equal-rate random | Top 614 candidates sorted by SHA-256 of `fault-control-v1:{id:05d}` | Control condition with no parameter-space risk structure |
 
-Failure modes are assigned round-robin in ascending order of SHA-256(`fault-mode-v1:{id:05d}`) across three types (`205`, `205`, `204` candidates):
+To assign fault types, sort the affected candidates by the SHA-256 hash of `fault-mode-v1:{id:05d}` and cycle through the three rows below. This gives 205 solver failures, 205 missing curves, and 204 truncated sweeps.
 
 | Injected Fault | Simulated Return | Strict Scorer Expectation |
 |---|---|---|
@@ -23,15 +23,13 @@ Failure modes are assigned round-robin in ascending order of SHA-256(`fault-mode
 
 ## 2. Validator Contract & Mutation Checks
 
-Before running optimization, [validator_examples()](../fault_replay.py) tests the strict scorer against two weakened validator mutants on identical defective payloads:
-1. Scoring only whichever curve is present (accepts the missing-bias example at ~1% error).
-2. Allowing constant endpoint extrapolation beyond the returned gate grid (accepts the truncated sweep at ~1% error).
+Two small changes to the validator show why completeness matters. Scoring just the curve that came back lets a missing-bias example pass with about 1% error. Extending the last current value beyond the end of a truncated sweep also produces an apparent error of about 1%. The strict scorer rejects both inputs. [Validator examples](../fault_replay.py)
 
-Acceptance applies a `1e-12` floating-point margin (`e[c] <= tolerance + 1e-12`): exact `4.00%` passes, while `4.0001%` scores as valid but fails acceptance ([verification/fault_pilot_20261130/validator_checks.json](../verification/fault_pilot_20261130/validator_checks.json)).
+A complete result can still miss the accuracy target. The test accepts 4.00% and rejects 4.0001%, with a floating-point allowance of `1e-12` in `e[c] <= tolerance + 1e-12`. [Recorded checks](../verification/fault_pilot_20261130/validator_checks.json)
 
 ## 3. Fault-Tolerant EI Strategies
 
-All three strategies share the same Matérn-5/2 scalar GP kernel, normalization, 64-query budget, and first 32 Sobol attempts (with additional Sobol draws if fewer than 8 valid observations exist initially):
+All three methods use the same Matérn-5/2 scalar GP kernel and normalization. Each starts with 32 Sobol attempts out of a budget of 64. If fewer than eight starting observations are valid, the search draws more Sobol samples. The methods differ in what they learn from a failed query.
 
 | Strategy | Valid Observations | Invalid Observations |
 |---|---|---|

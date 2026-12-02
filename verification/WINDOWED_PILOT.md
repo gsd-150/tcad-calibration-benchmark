@@ -6,10 +6,9 @@ This pilot scores the on-state and subthreshold regions separately, then checks 
 
 ## Scoring Policy
 
-Defined in [examples/transfer_window_policy.bennett.json](../examples/transfer_window_policy.bennett.json):
-- **On-state window**: 11 gate points in `31.0 - 49.9 V`, linear relative RMSE threshold `4%`.
-- **Subthreshold window**: 5 low-gate points in `-5.9 - 2.0 V`, $\log_{10}$ RMSE threshold `0.15` decade (reference valid current floor `1e-10`).
-- **Composite score**: $J = \max_k (\text{error}_k / \text{tolerance}_k)$ over all 4 bias-window pairs; acceptance requires $J \le 1.0$.
+At each drain bias the scorer checks two parts of the curve. In the on-state region (11 gate points from 31.0 to 49.9 V), linear relative RMSE must be at most 4%. At low gate voltages (five points from −5.9 to 2.0 V), the tolerance is 0.15 decades on a $\log_{10}$ scale, with a reference current floor of `1e-10`.
+
+Divide each error by its tolerance and take the largest of the four ratios, $J = \max_k (\text{error}_k / \text{tolerance}_k)$. A candidate passes when $J \le 1$. [Scoring policy](../examples/transfer_window_policy.bennett.json)
 
 ## 64-Query Pilot Results (Dev Targets `10820` & `16872`, Seed `11`)
 
@@ -38,11 +37,11 @@ Example: candidate `527` on target `10820` achieves `1.729%` worst whole-curve e
 
 ## Exploratory Pool Check on the 20 Formal Test Targets
 
-Applying the same demonstration window policy across the 20 formal test targets (`4,096` candidates):
-- `8 / 20` targets fail pre-check with fewer than 4 valid reference points in the `0.1 V` subthreshold window.
-- Among the `12` pre-check-passing targets: `10` have at least one whole-curve `<= 4%` candidate (`62` pairs), `5` have a dual-scale passing candidate (`12` pairs), and `2` have candidates passing both (`3` pairs).
-- Target `25249`'s previously accepted whole-curve pair (`2717` and `17715`) both exceed the `0.15` decade `0.1 V` subthreshold threshold (`0.178` and `1.626` decades).
-- Target `25985` retains one pair passing both rules (`23112` and `20494`: whole-curve errors `2.127%` and `3.154%`, curve distance `1.968%`, `DonorEmid` `0.135 eV` vs. `0.071 eV`, normalized delta `0.357`).
+Eight of the 20 targets had fewer than four valid reference points in the 0.1 V subthreshold window and could not be scored under this policy. Of the remaining 12, ten had at least one candidate within 4% on the whole curve (62 target–candidate pairs). Five had a candidate that passed all four windows (12 pairs). Only two targets had candidates that met both rules (three pairs).
+
+On target `25249`, both whole-curve fits missed the 0.15-decade subthreshold limit at 0.1 V. The errors were 0.178 decades for `2717` and 1.626 for `17715`.
+
+Target `25985` still had two fits after both checks. Candidates `23112` and `20494` had whole-curve errors of 2.127% and 3.154%, and their curves differed by 1.968%. Their `DonorEmid` values were 0.135 and 0.071 eV, a difference of 0.357 on the normalized scale.
 
 ## Reproduction
 

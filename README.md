@@ -10,7 +10,7 @@ All runs use precomputed Sentaurus curves from the Bennett 8D dataset at commit 
 
 ### 1. Clean-Curve Calibration (`verification/formal_20261130/clean/`)
 
-Each query is scored by the worst-case normalized curve RMSE across both drain biases, $J = \max_c e[c]$, with acceptance threshold $J \le 4\%$. Of the 20 test targets, 14 have at least one pool candidate achieving $J \le 4\%$ (42 reachable runs out of 60 per method). Initial best median $J$ after the 32 shared Sobol queries is `15.884%`:
+Each candidate gets a score at both drain biases. The larger of the two normalized errors determines the result, $J = \max_c e[c]$. A candidate passes if both errors are at most 4%. Only 14 of the 20 targets had any passing candidate in the pool, so at most 42 of the 60 runs per method could succeed. After the 32 shared starting queries, the median best error was 15.884%.
 
 | Method | Median Best $J$ @48 | Median Best $J$ @64 | Median Gap to Pool Best | Accepted (All Runs) | Accepted (Reachable) |
 |---|---:|---:|---:|---:|---:|
@@ -18,15 +18,17 @@ Each query is scored by the worst-case normalized curve RMSE across both drain b
 | Scalar GP + EI | `13.400%` | `10.470%` | `6.818 pp` | `12 / 60` | `12 / 42` |
 | Curve GP + EI (PCA + MOGP) | `8.514%` | `8.405%` | `4.376 pp` | `16 / 60` | `16 / 42` |
 
-- Paired median $J_{64}$ difference for Curve GP vs. Scalar GP is `-0.735 pp` (lower on 12 targets, tied on 3, higher on 5); vs. Sobol it is `-1.629 pp`.
-- **Non-identifiable accepted pairs**: `8 / 20` test targets have candidate pairs in the 4,096-point pool that both pass $J \le 4\%$ with curve-to-curve distance $\le 2\%$ while differing by at least `0.3` in normalized parameter space (e.g., target `25249`: candidates `2717` and `17715` score `2.006%` and `2.185%` with `1.735%` curve distance, yet `DonorEsig` differs by `0.176 eV`, normalized delta `0.979`).
-- **Mean-error masking**: `21` pool target–candidate pairs pass mean bias error (`<= 4%`) while failing worst-bias acceptance (e.g., target `25257`, candidate `5025`: `3.967%` at 0.1 V and `4.014%` at 1.0 V, mean `3.991%`).
+After 64 queries, Curve GP had lower error than Scalar GP on 12 targets, tied on three, and had higher error on five. The median paired difference was −0.735 percentage points against Scalar GP and −1.629 against Sobol.
+
+A good fit could leave the parameters ambiguous. For eight of the 20 targets, two candidates passed the 4% threshold and their curves differed by at most 2%, yet at least one normalized parameter differed by 0.3 or more. On target `25249`, candidates `2717` and `17715` had errors of 2.006% and 2.185%. Their curves differed by 1.735%, while their `DonorEsig` values differed by 0.176 eV (0.979 on the normalized scale).
+
+Averaging the errors at the two biases would have admitted 21 extra target–candidate pairs. For example, candidate `5025` scored 3.967% at 0.1 V and 4.014% at 1.0 V for target `25257`. The mean of 3.991% hides the miss at 1.0 V.
 
 ![Formal convergence and fault-weighted trade-offs](verification/formal_20261130/formal_overview.png)
 
 ### 2. Fault-Injected Calibration (`verification/formal_20261130/fault/`)
 
-Fixed 15% fault masks (`614 / 4,096` candidates) inject solver failures, missing drain-bias curves, and truncated gate sweeps; all invalid returns consume budget and are rejected by the strict validator:
+Each fault scenario marks 614 of the 4,096 candidates (about 15%). Querying one of them produces a solver failure, a missing drain-bias curve, or a sweep that stops early. The attempt counts toward the budget in all three cases.
 
 | Mask | Method | Median Best $J$ @64 | Median Invalid Queries | Total Invalid Queries | Accepted (All) | Accepted (Reachable) |
 |---|---|---:|---:|---:|---:|---:|
@@ -37,11 +39,11 @@ Fixed 15% fault masks (`614 / 4,096` candidates) inject solver failures, missing
 | Random | Valid-Only EI | `9.256%` | `9` | `561` | `12 / 60` | `12 / 42` |
 | Random | Feasibility-Weighted EI | `8.810%` | `8` | `561` | `12 / 60` | `12 / 42` |
 
-Under structured faults, feasibility-weighted EI avoids `129` invalid queries relative to valid-only EI across 60 runs, but lowers acceptance from `13/60` to `8/60` because predicted feasibility probabilities can reorder valid candidates near the decision boundary. Full analysis is in [verification/FORMAL.md](verification/FORMAL.md) and [docs/failure_robustness.md](docs/failure_robustness.md).
+When faults clustered in one region, weighting candidates by their estimated chance of success saved 129 invalid queries over 60 runs. Fewer runs reached the 4% threshold, though: 8 of 60 with weighting and 13 of 60 with valid-only EI. Weighting can change the order of two candidates even when both return valid curves. [Results by run](verification/FORMAL.md) · [Fault protocol](docs/failure_robustness.md)
 
 ### 3. Dual-Scale Windowed Pilot (`verification/WINDOWED_PILOT.md`)
 
-On the two development targets (`10820`, `16872`), enforcing separate on-state linear (`<= 4%`) and subthreshold $\log_{10}$ (`<= 0.15` decade) windows rejects `12 / 16` (`10820`) and `7 / 7` (`16872`) pool candidates that passed whole-curve linear RMSE `<= 4%`. For example, candidate `527` on target `10820` achieves `1.729%` whole-curve RMSE and `~1.0%` on-state RMSE, but `0.378` and `0.402` decade error in the subthreshold windows.
+Candidate `527` is a good example of what the whole-curve score can miss. On target `10820`, its error was 1.729% overall and about 1% in the on-state region. At low gate voltages, the errors at the two drain biases were 0.378 and 0.402 decades, both above the 0.15-decade limit. The separate regional checks ruled out 12 of 16 whole-curve fits on `10820` and all seven on `16872`. The on-state limit was 4% in both cases.
 
 ## Dataset and Parameters
 

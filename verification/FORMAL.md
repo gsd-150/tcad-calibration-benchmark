@@ -23,8 +23,9 @@ Each candidate is scored by $J = \max_c e[c]$ across the $V_{DS} = 0.1\text{ V}$
 | Scalar GP + EI | `13.400%` | `10.470%` | `6.818 pp` | `12 / 60` | `12 / 42` |
 | Curve GP + EI | `8.514%` | `8.405%` | `4.376 pp` | `16 / 60` | `16 / 42` |
 
-- Paired median $J_{64}$ change for Curve GP vs. Scalar GP is `-0.735 pp` (lower on 12 targets, tied on 3, higher on 5); vs. Sobol it is `-1.629 pp` ([clean/summary.json](formal_20261130/clean/summary.json)).
-- All 60 Curve GP runs retain 2 principal components explaining at least `99.11%` of variance on the shared initial curves. However, when ranking the full 4,096-point pool by PCA-reconstructed curves vs. true curves, median top-20 overlap is `11` and `7` runs have `0` overlap (e.g., target `25847`, seed `11`: `99.42%` explained variance with zero top-20 overlap, [clean/diagnostics.json](formal_20261130/clean/diagnostics.json)).
+After 64 queries, Curve GP had lower error than Scalar GP on 12 targets, the same error on three, and higher error on five. The median paired change was −0.735 percentage points against Scalar GP and −1.629 against Sobol. [Clean-run summary](formal_20261130/clean/summary.json)
+
+In all 60 Curve GP runs, two principal components explained at least 99.11% of the variance in the starting curves. Ranking the 4,096 candidates was harder. The reconstructed and original curves had a median of 11 candidates in common in their top 20. In seven runs the lists had none in common, including target `25847` with seed `11`, where the components explained 99.42% of the variance. [Ranking diagnostics](formal_20261130/clean/diagnostics.json)
 
 ## 2. Fault-Injected Calibration and Validator Checks
 
@@ -39,9 +40,10 @@ Both the structured and equal-rate random masks corrupt `614 / 4,096` (~15%) can
 | Random | Valid-Only EI | `9.256%` | `9` | `561` | `12 / 60` | `12 / 42` |
 | Random | Feasibility-Weighted EI | `8.810%` | `8` | `561` | `12 / 60` | `12 / 42` |
 
-- Under structured faults, feasibility-weighted EI reduces invalid queries by `1` per run (median) and `129` in total compared to valid-only EI, with `0` median paired $J_{64}$ change, `5` lost acceptances, and `0` gained acceptances ([fault/summary.json](formal_20261130/fault/summary.json)).
-- Traceable divergence example (target `25260`, seed `23`, structured mask in [fault/iterations.csv](formal_20261130/fault/iterations.csv)): after 33 identical queries, valid-only EI selects candidate `16418` at step 34 while feasibility-weighted EI selects `21935` because predicted feasibility (`90.5%` vs. `92.5%`) flips their EI ranking. Both return complete curves; valid-only reaches `J = 3.446%` at step 48, whereas feasibility-weighted finishes at `8.577%`.
-- Under random faults, valid-only and feasibility-weighted EI produce identical total invalid queries (`561`) and acceptance sets (`12/60`).
+With clustered faults, feasibility weighting saved one invalid query per run at the median and 129 in total. The median paired change in final error was zero. Five runs that passed with valid-only EI missed the threshold with weighting, and none changed in the other direction. With random faults, both methods made 561 invalid queries and passed on the same 12 of 60 runs. [Fault summary](formal_20261130/fault/summary.json)
+
+On target `25260` with seed `23`, the two methods made the same first 33 queries. At query 34, valid-only EI picked `16418`. Weighting favored `21935`, whose estimated chance of returning a valid curve was 92.5%, against 90.5% for `16418`. Both curves were valid. The first search reached 3.446% error at query 48. The weighted search finished at 8.577%. [Query history](formal_20261130/fault/iterations.csv)
+
 - **Validator contracts ([fault/validator_checks.json](formal_20261130/fault/validator_checks.json))**: the strict scorer rejects all three injected fault types and charges 1 budget unit each; weakened validator mutants (scoring only available curves or constant-extrapolating truncated sweeps) silently accept defective inputs at `~1%` error. Across the clean pool, `21` target–candidate pairs across 9 targets pass mean-bias error while failing worst-bias acceptance (e.g., target `25257`, candidate `5025`: `3.967%` and `4.014%`, mean `3.991%`).
 
 ## 3. Parameter Identifiability Diagnostics
@@ -52,7 +54,7 @@ For target `25249`, candidates `2717` and `17715` achieve `2.006%` and `2.185%` 
 
 ![Accepted parameter pair for target 25249](formal_20261130/accepted_parameter_pair.png)
 
-Stratifying by nominal barrier magnitude (`abs(chi0 - 5.01 eV)`), Curve GP's best query achieves median barrier error `201.2 meV` on the 5 low-barrier targets (`<= 35 meV`) vs. `55.2 meV` on the 15 higher-barrier targets (note that this includes non-accepted best fits and small stratum size).
+For each target, the barrier analysis used the best curve fit found by Curve GP, including fits that missed the acceptance threshold. Median barrier error was 201.2 meV on the five low-barrier targets and 55.2 meV on the other 15. The low-barrier group uses `abs(chi0 - 5.01 eV) <= 35 meV`, so the first median rests on just five targets.
 
 ## 4. Verification Summary
 
