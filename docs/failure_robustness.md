@@ -1,19 +1,21 @@
 # Fault Injection and Parameter Identifiability Protocol
 
-A calibration run has 64 queries. A failed solver run, a missing drain-bias curve, or a sweep that stops early spends one of them. To compare how search methods handle these failures, every method encounters the same faults when it queries the same candidate.
+**Study Period:** Nov 2026 (`tcad-calibration-benchmark`)
 
-[run_fault_benchmark.py](../run_fault_benchmark.py) runs the comparison. [fault_replay.py](../fault_replay.py) supplies the faulty returns and checks how the scorer handles them. A separate analysis looks for different parameter combinations that fit the same pair of reference curves. [Calibration and parameter diagnostics](../run_benchmark.py)
+Each calibration run is allocated 64 queries, and every solver failure, missing drain-bias curve, or truncated sweep consumes one query from that budget. Deterministic fault masks ensure that all optimization strategies encounter identical failure returns whenever they query the same candidate.
+
+Fault-injected comparisons execute via [run_fault_benchmark.py](../run_fault_benchmark.py), while [fault_replay.py](../fault_replay.py) supplies simulated fault payloads and validator boundary checks. Offline parameter-identifiability diagnostics are computed in [run_benchmark.py](../run_benchmark.py).
 
 ## 1. Deterministic 15% Fault Masks
 
-Both scenarios mark exactly 614 of the 4,096 candidates, about 15%. Once chosen, those candidates stay fixed across methods, targets, and random seeds. The scenarios differ in where the failures occur.
+Both fault scenarios mark exactly 614 of the 4,096 pool candidates (approximately 15%), held constant across methods, targets, and seeds. The two scenarios differ only in whether failures cluster in parameter space or distribute uniformly.
 
 | Scenario | Selection Rule | Purpose |
 |---|---|---|
 | Structured | Top 614 candidates ranked by $u_{\text{mobility}} + 0.6(1 - u_{\text{chi0}}) + 0.4\,u_{\text{bandtailwidth}}$ (ID ascending tie-break) | Tests whether modeling regional failure probability reduces invalid queries |
 | Equal-rate random | Top 614 candidates sorted by SHA-256 of `fault-control-v1:{id:05d}` | Control condition with no parameter-space risk structure |
 
-To assign fault types, sort the affected candidates by the SHA-256 hash of `fault-mode-v1:{id:05d}` and cycle through the three rows below. This gives 205 solver failures, 205 missing curves, and 204 truncated sweeps.
+Failure modes are assigned by sorting the 614 flagged candidates by the SHA-256 digest of `fault-mode-v1:{id:05d}` and cycling through the three failure types below, yielding 205 solver failures, 205 missing curves, and 204 truncated sweeps.
 
 | Injected Fault | Simulated Return | Strict Scorer Expectation |
 |---|---|---|
@@ -21,15 +23,15 @@ To assign fault types, sort the affected candidates by the SHA-256 hash of `faul
 | Missing high-bias curve | `status="ok"`, only `0.1 V` curve returned | `invalid_curves`, `budget_charge=1`, rejected |
 | Truncated gate sweep | `status="ok"`, `1.0 V` curve truncated to 24 of 32 points | `invalid_curves`, `budget_charge=1`, rejected |
 
-## 2. Validator Contract & Mutation Checks
+## 2. Validator Contract and Mutation Checks
 
-Two small changes to the validator show why completeness matters. Scoring just the curve that came back lets a missing-bias example pass with about 1% error. Extending the last current value beyond the end of a truncated sweep also produces an apparent error of about 1%. The strict scorer rejects both inputs. [Validator examples](../fault_replay.py)
+Two weakened validator mutants in [fault_replay.py](../fault_replay.py) confirm why completeness checks are load-bearing: scoring only the returned bias curve admits a missing-bias payload at approximately 1% apparent error, and constant-extrapolating a truncated sweep likewise admits an incomplete curve at approximately 1% error. The strict scorer rejects both inputs.
 
-A complete result can still miss the accuracy target. The test accepts 4.00% and rejects 4.0001%, with a floating-point allowance of `1e-12` in `e[c] <= tolerance + 1e-12`. [Recorded checks](../verification/fault_pilot_20261130/validator_checks.json)
+Completeness alone does not guarantee acceptance. Boundary checks in [validator_checks.json](../verification/fault_pilot_20261130/validator_checks.json) verify that the threshold rule `e[c] <= tolerance + 1e-12` accepts 4.00% error while rejecting 4.0001%.
 
-## 3. Fault-Tolerant EI Strategies
+## 3. Fault-Tolerant Acquisition Strategies
 
-All three methods use the same Matérn-5/2 scalar GP kernel and normalization. Each starts with 32 Sobol attempts out of a budget of 64. If fewer than eight starting observations are valid, the search draws more Sobol samples. The methods differ in what they learn from a failed query.
+All three strategies share the same Matérn-5/2 scalar GP kernel, normalization, and 32-query Sobol initial design out of 64 total evaluations; if fewer than 8 initial queries return valid curves, additional Sobol queries are drawn until 8 valid observations exist. The strategies differ solely in how invalid evaluations enter surrogate modeling and acquisition scoring.
 
 | Strategy | Valid Observations | Invalid Observations |
 |---|---|---|
@@ -37,11 +39,12 @@ All three methods use the same Matérn-5/2 scalar GP kernel and normalization. E
 | Valid-Only GP+EI | True $J$ in GP | Excluded from GP training; recorded in budget and tried set |
 | Feasibility-Weighted EI | True $J$ in GP | All binary validity labels train L2 logistic regression ($0.5\|w\|^2$ penalty, analytic gradient solved to $\|\nabla\|_\infty \le 10^{-8}$); acquires by $\text{EI}(u) \cdot P(\text{valid} \mid u)$ |
 
-When only one validity class has been observed, the feasibility probability falls back to Laplace smoothing `(n_valid + 1) / (n_seen + 2)`.
+Whenever only one validity class has been observed, the feasibility probability falls back to Laplace smoothing `(n_valid + 1) / (n_seen + 2)`.
 
 ## 4. Parameter Identifiability Diagnostics
 
-Because curve-level agreement does not imply unique parameter recovery, offline diagnostics (`run_benchmark.py`) automatically report:
-1. **Accepted parameter envelopes**: raw and normalized min/max spans across all pool candidates satisfying $J \le 0.04$ (and within `near_best_tolerance = 0.02` of pool best).
-2. **Non-identifiable curve pairs**: pairs of accepted pool candidates ($J \le 0.04$) whose worst pairwise normalized curve distance is $\le 2\%$ while differing by $\ge 0.3$ on at least one normalized parameter coordinate, exporting all 8 coordinate differences.
-3. **Target-level aggregation**: 3 seeds are reduced via median per target before cross-target summaries; paired comparisons match identical `(target, seed, mask)`.
+Because close curve agreement does not guarantee unique parameter recovery, offline diagnostics in `run_benchmark.py` report three summaries:
+
+1. **Accepted parameter envelopes:** raw and normalized minimum-to-maximum spans across all pool candidates satisfying $J \le 0.04$, plus candidates within `near_best_tolerance = 0.02` of pool best.
+2. **Non-identifiable curve pairs:** pairs of accepted candidates ($J \le 0.04$) whose worst pairwise normalized curve distance is at most 2% while differing by at least 0.3 on one or more normalized parameter coordinates, with all 8 coordinate deltas exported.
+3. **Target-level aggregation:** 3 random seeds are reduced by per-target median prior to cross-target summaries, while paired comparisons align identical `(target, seed, mask)` tuples.

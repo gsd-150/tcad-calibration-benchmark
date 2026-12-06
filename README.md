@@ -1,16 +1,18 @@
 # 8-Parameter TCAD Calibration Benchmark
 
-Given two transistor transfer curves at different drain biases, how closely can a search method fit both in 64 tries? Each method starts with the same 32 samples and gets 32 more queries to choose among precomputed combinations of eight device parameters.
+**Study Period:** Nov 2026 (formal clean-curve, fault-injected, and dual-scale windowed benchmarks archived `2026-11-30`)
 
-The first experiment compares Sobol sampling with two Bayesian search methods. The second introduces failed runs, missing curves, and incomplete sweeps. Each failed query still uses one of the 64 tries. A smaller experiment scores the on-state and subthreshold regions separately to see where a good overall fit can hide a poor one.
+This benchmark evaluates equal-budget device-parameter calibration across two transistor transfer curves ($V_{DS} = 0.1\text{ V}$ and $1.0\text{ V}$) under a 64-evaluation budget. Each optimizer begins from an identical set of 32 Sobol starting queries and selects 32 additional candidates from a precomputed pool spanning eight physical device parameters.
 
-All runs use precomputed Sentaurus curves from the Bennett 8D dataset at commit `908a185c6dca960c1c7be411957a174d902a2193`. You can reproduce the comparisons offline. [Dataset license](data/LICENSE.bennett.txt)
+The benchmark covers three questions: first, whether curve-level multi-output Gaussian process surrogates outperform scalar surrogates and Sobol sampling on clean curves; second, how fault-tolerant acquisition policies behave when solver failures, missing biases, or truncated sweeps consume evaluation budget; and third, whether separate on-state and subthreshold scoring reveals subthreshold misses hidden by whole-curve metrics.
+
+All evaluations replay precomputed Sentaurus transfer curves from the pinned Bennett 8D dataset at commit `908a185c6dca960c1c7be411957a174d902a2193`, enabling deterministic offline reproduction ([dataset license](data/LICENSE.bennett.txt)).
 
 ## Key Results (540 Formal Runs, 34,560 Evaluations)
 
 ### 1. Clean-Curve Calibration (`verification/formal_20261130/clean/`)
 
-Each candidate gets a score at both drain biases. The larger of the two normalized errors determines the result, $J = \max_c e[c]$. A candidate passes if both errors are at most 4%. Only 14 of the 20 targets had any passing candidate in the pool, so at most 42 of the 60 runs per method could succeed. After the 32 shared starting queries, the median best error was 15.884%.
+Each candidate is scored at both drain biases under the worst-bias normalized error $J = \max_c e[c]$, with acceptance requiring both errors to be at most 4%. Because exhaustive search shows that only 14 of the 20 test targets possess an acceptable candidate in the pool, at most 42 of the 60 runs per method are reachable. Across the 32 shared starting queries, the initial median best error was 15.884%.
 
 | Method | Median Best $J$ @48 | Median Best $J$ @64 | Median Gap to Pool Best | Accepted (All Runs) | Accepted (Reachable) |
 |---|---:|---:|---:|---:|---:|
@@ -18,17 +20,17 @@ Each candidate gets a score at both drain biases. The larger of the two normaliz
 | Scalar GP + EI | `13.400%` | `10.470%` | `6.818 pp` | `12 / 60` | `12 / 42` |
 | Curve GP + EI (PCA + MOGP) | `8.514%` | `8.405%` | `4.376 pp` | `16 / 60` | `16 / 42` |
 
-After 64 queries, Curve GP had lower error than Scalar GP on 12 targets, tied on three, and had higher error on five. The median paired difference was −0.735 percentage points against Scalar GP and −1.629 against Sobol.
+After 64 queries, Curve GP achieved lower final error than Scalar GP on 12 targets, tied on 3, and had higher error on 5; median paired shifts were −0.735 percentage points against Scalar GP and −1.629 percentage points against Sobol.
 
-A good fit could leave the parameters ambiguous. For eight of the 20 targets, two candidates passed the 4% threshold and their curves differed by at most 2%, yet at least one normalized parameter differed by 0.3 or more. On target `25249`, candidates `2717` and `17715` had errors of 2.006% and 2.185%. Their curves differed by 1.735%, while their `DonorEsig` values differed by 0.176 eV (0.979 on the normalized scale).
+Curve agreement did not imply unique parameter identification. For 8 of the 20 targets, at least one pair of accepted candidates stayed within 2% pairwise curve distance while differing by 0.3 or more on at least one normalized parameter coordinate. On target `25249`, candidates `2717` and `17715` scored 2.006% and 2.185% with a 1.735% curve distance, yet their `DonorEsig` values differed by 0.176 eV (`0.979` normalized).
 
-Averaging the errors at the two biases would have admitted 21 extra target–candidate pairs. For example, candidate `5025` scored 3.967% at 0.1 V and 4.014% at 1.0 V for target `25257`. The mean of 3.991% hides the miss at 1.0 V.
+Replacing worst-bias acceptance with mean-bias averaging would have admitted 21 additional target–candidate pairs. On target `25257`, for instance, candidate `5025` achieved 3.967% error at 0.1 V and 4.014% at 1.0 V; the mean of 3.991% masks the violation at 1.0 V.
 
 ![Formal convergence and fault-weighted trade-offs](verification/formal_20261130/formal_overview.png)
 
 ### 2. Fault-Injected Calibration (`verification/formal_20261130/fault/`)
 
-Each fault scenario marks 614 of the 4,096 candidates (about 15%). Querying one of them produces a solver failure, a missing drain-bias curve, or a sweep that stops early. The attempt counts toward the budget in all three cases.
+Each fault mask flags 614 of the 4,096 pool candidates (approximately 15%), simulating solver non-convergence, missing high-bias curves, or truncated gate sweeps. Every invalid query consumes one evaluation unit from the 64-query budget.
 
 | Mask | Method | Median Best $J$ @64 | Median Invalid Queries | Total Invalid Queries | Accepted (All) | Accepted (Reachable) |
 |---|---|---:|---:|---:|---:|---:|
@@ -39,15 +41,15 @@ Each fault scenario marks 614 of the 4,096 candidates (about 15%). Querying one 
 | Random | Valid-Only EI | `9.256%` | `9` | `561` | `12 / 60` | `12 / 42` |
 | Random | Feasibility-Weighted EI | `8.810%` | `8` | `561` | `12 / 60` | `12 / 42` |
 
-When faults clustered in one region, weighting candidates by their estimated chance of success saved 129 invalid queries over 60 runs. Fewer runs reached the 4% threshold, though: 8 of 60 with weighting and 13 of 60 with valid-only EI. Weighting can change the order of two candidates even when both return valid curves. [Results by run](verification/FORMAL.md) · [Fault protocol](docs/failure_robustness.md)
+Under spatially structured faults, feasibility-weighted EI avoided 129 invalid queries across 60 runs relative to valid-only EI, yet reached the 4% threshold on fewer runs (`8/60` versus `13/60`) because feasibility weighting can re-rank valid candidates. Full run diagnostics and protocol details appear in [verification/FORMAL.md](verification/FORMAL.md) and [docs/failure_robustness.md](docs/failure_robustness.md).
 
 ### 3. Dual-Scale Windowed Pilot (`verification/WINDOWED_PILOT.md`)
 
-Candidate `527` is a good example of what the whole-curve score can miss. On target `10820`, its error was 1.729% overall and about 1% in the on-state region. At low gate voltages, the errors at the two drain biases were 0.378 and 0.402 decades, both above the 0.15-decade limit. The separate regional checks ruled out 12 of 16 whole-curve fits on `10820` and all seven on `16872`. The on-state limit was 4% in both cases.
+On development target `10820`, candidate `527` achieved 1.729% whole-curve error and roughly 1% on-state error, yet missed the 0.15-decade subthreshold tolerance at both drain biases (`0.378` and `0.402` decades). Enforcing separate 4% on-state and 0.15-decade subthreshold windows eliminated 12 of 16 whole-curve fits on target `10820` and all 7 on target `16872`.
 
 ## Dataset and Parameters
 
-[data/bennett_8d.npz](data/bennett_8d.npz) (~2.28 MB, manifest in [data/bennett_8d.json](data/bennett_8d.json)) stores **4,096 pool candidates, 6 development targets, and 20 test targets**, each with 8 parameters and two 32-point aligned $I_D$–$V_G$ curves ($V_{DS} = 0.1\text{ V}, 1.0\text{ V}$; $V_G \in [-5.9, 49.9]\text{ V}$).
+The archive [data/bennett_8d.npz](data/bennett_8d.npz), occupying approximately 2.28 MB with metadata in [data/bennett_8d.json](data/bennett_8d.json), stores 4,096 pool candidates, 6 development targets, and 20 test targets. Each entry contains 8 physical parameters and two aligned 32-point $I_D$–$V_G$ transfer curves at $V_{DS} = 0.1\text{ V}$ and $1.0\text{ V}$ over $V_G \in [-5.9, 49.9]\text{ V}$.
 
 | Parameter | Description | Unit | Approx. Range | Search Scale |
 |---|---|---|---|---|
@@ -62,7 +64,7 @@ Candidate `527` is a good example of what the whole-curve score can miss. On tar
 
 ## Quick Start
 
-Tested on Python 3.14 (`numpy`, `scipy`, `matplotlib`).
+Tested on Python 3.14 with `numpy`, `scipy`, and `matplotlib`.
 
 ```powershell
 python -m venv .venv
@@ -70,7 +72,7 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Run unit tests (17 tests covering scoring contracts, fault replay, and windowed dual-scale boundaries) and a fast smoke run:
+Run the 17 unit tests covering scoring contracts, fault replay, and dual-scale windowed boundaries, followed by a fast smoke run:
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS = '1'
@@ -80,7 +82,7 @@ python run_benchmark.py --profile smoke --out .\runs\smoke
 python plot_results.py .\runs\smoke
 ```
 
-Reproduce the full formal benchmark (clean + fault + summary figures) or the dual-scale windowed pilot:
+Reproduce the full formal benchmark and the dual-scale windowed pilot:
 
 ```powershell
 python run_benchmark.py --profile formal --out .\runs\formal\clean
@@ -89,7 +91,7 @@ python plot_formal_results.py .\runs\formal
 python run_windowed_pilot.py --out .\runs\windowed_pilot
 ```
 
-Standalone curve scoring CLI (whole-curve or dual-scale windowed policy):
+Invoke the standalone curve scoring CLI for whole-curve or dual-scale policies:
 
 ```powershell
 python score_evaluation.py --reference examples/reference.json --result examples/evaluation.json --scale-floor 1e-12 --tolerance 0.04
@@ -124,6 +126,6 @@ tcad-calibration-benchmark/
 
 ## Limitations
 
-- All candidate evaluations come from a discrete 4,096-point precomputed pool rather than a live TCAD solver; finite pool coverage bounds best achievable error (`14/20` clean targets reachable at `4%`).
-- Injected fault masks test contract enforcement and surrogate sensitivity under controlled spatial vs. random failure patterns; live solver convergence rates and wall-clock trade-offs depend on the actual deck and mesh.
-- The 5:15 low- vs. high-barrier target stratification (`abs(chi0 - 5.01 eV) <= 35 meV`) is a fixed benchmark design choice with small per-stratum counts.
+- Candidate queries sample a discrete 4,096-point precomputed pool rather than a live TCAD solver; finite coverage bounds achievable error, with 14 of 20 clean targets reachable within 4%.
+- Deterministic fault masks isolate contract enforcement and surrogate sensitivity under controlled spatial and random failure patterns; live solver convergence and wall-clock trade-offs depend on the target deck and mesh.
+- The 5:15 low- versus high-barrier target split (`abs(chi0 - 5.01 eV) <= 35 meV`) is a fixed benchmark stratification with small per-stratum counts.

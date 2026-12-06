@@ -1,18 +1,20 @@
 # Dual-Scale Windowed Scoring Pilot
 
-A candidate can fit a transistor’s overall transfer curve and still miss the current at low gate voltages. On development target `10820`, for example, candidate `527` had only 1.729% whole-curve error. Its subthreshold error exceeded 0.37 decades at both drain biases, well above the 0.15-decade tolerance used here.
+**Study Period:** Nov 2026 (archived pilot in `verification/windowed_pilot_20261130/`, finalized `2026-11-30`)
 
-This pilot scores the on-state and subthreshold regions separately, then checks whether a candidate passes in both regions at both biases. The two-target search results and the exploratory check on the larger pool are reported separately below. The archived run is in `verification/windowed_pilot_20261130/`.
+Strong whole-curve agreement can conceal large relative errors in the subthreshold regime. On development target `10820`, candidate `527` attained 1.729% whole-curve error while exceeding 0.37 decades of subthreshold error at both drain biases, more than double the 0.15-decade tolerance enforced here.
+
+This pilot evaluates on-state and subthreshold windows separately and requires a candidate to pass both regimes at both drain biases. The two-target optimization pilot and an exploratory pool audit across the 20 formal test targets are reported separately below.
 
 ## Scoring Policy
 
-At each drain bias the scorer checks two parts of the curve. In the on-state region (11 gate points from 31.0 to 49.9 V), linear relative RMSE must be at most 4%. At low gate voltages (five points from −5.9 to 2.0 V), the tolerance is 0.15 decades on a $\log_{10}$ scale, with a reference current floor of `1e-10`.
+At each drain bias, the scorer evaluates two voltage windows defined in [transfer_window_policy.bennett.json](../examples/transfer_window_policy.bennett.json). The on-state window spans 11 gate points from 31.0 to 49.9 V under a 4% linear relative RMSE limit, while the subthreshold window spans 5 gate points from −5.9 to 2.0 V under a 0.15-decade $\log_{10}$ tolerance with a `1e-10` reference current floor.
 
-Divide each error by its tolerance and take the largest of the four ratios, $J = \max_k (\text{error}_k / \text{tolerance}_k)$. A candidate passes when $J \le 1$. [Scoring policy](../examples/transfer_window_policy.bennett.json)
+Each window error is normalized by its tolerance and aggregated via worst-case ratio $J = \max_k (\text{error}_k / \text{tolerance}_k)$, with acceptance at $J \le 1$.
 
 ## 64-Query Pilot Results (Dev Targets `10820` & `16872`, Seed `11`)
 
-Sobol and scalar GP+EI share the first 32 queries and run to 64 total evaluations ([windowed_pilot_20261130/iterations.csv](windowed_pilot_20261130/iterations.csv), [summary.json](windowed_pilot_20261130/summary.json)):
+Sobol sampling and scalar GP+EI share the first 32 queries and run to 64 total evaluations; traces and summaries are archived in [iterations.csv](windowed_pilot_20261130/iterations.csv) and [summary.json](windowed_pilot_20261130/summary.json).
 
 | Target | Method | Best Candidate | Best $J$ | Accepted Count | First Accepted Step |
 |---|---|---:|---:|---:|---|
@@ -21,8 +23,8 @@ Sobol and scalar GP+EI share the first 32 queries and run to 64 total evaluation
 | `16872` | Sobol | `13635` | `3.373` | `0` | — |
 | `16872` | Scalar GP + EI | `8209` | `2.350` | `0` | — |
 
-- For `10820`, candidate `14019` achieves `2.60%` / `2.53%` on-state error and `0.023` / `0.020` decade subthreshold error.
-- For `16872`, candidate `8209` passes both on-state windows but fails subthreshold accuracy at `0.353` and `0.346` decades.
+- On target `10820`, candidate `14019` attained `2.60%` and `2.53%` on-state error alongside `0.023` and `0.020` decade subthreshold error.
+- On target `16872`, candidate `8209` satisfied both on-state windows yet violated subthreshold tolerance at `0.353` and `0.346` decades.
 
 ## Candidates Rejected by the Subthreshold Window
 
@@ -33,15 +35,15 @@ Exhaustive pool audit across all 4,096 candidates:
 | `10820` | `16` | `6` | `12` |
 | `16872` | `7` | `0` | `7` |
 
-Example: candidate `527` on target `10820` achieves `1.729%` worst whole-curve error and `0.997%` / `1.024%` on-state errors, yet fails subthreshold windows at `0.378` and `0.402` decades. Across both targets, `368` pool candidates exhibit sign reversals at frozen reference points and are rejected (`loss = null`).
+On target `10820`, candidate `527` achieved `1.729%` worst whole-curve error and `0.997%` / `1.024%` on-state error, yet failed the subthreshold windows at `0.378` and `0.402` decades. Across both targets, `368` pool candidates exhibited sign reversals at frozen reference points and were rejected (`loss = null`).
 
 ## Exploratory Pool Check on the 20 Formal Test Targets
 
-Eight of the 20 targets had fewer than four valid reference points in the 0.1 V subthreshold window and could not be scored under this policy. Of the remaining 12, ten had at least one candidate within 4% on the whole curve (62 target–candidate pairs). Five had a candidate that passed all four windows (12 pairs). Only two targets had candidates that met both rules (three pairs).
+Eight of the 20 formal test targets contained fewer than four valid reference points inside the 0.1 V subthreshold window and could not be scored under this policy. Among the remaining 12 targets, 10 had at least one candidate within 4% whole-curve error, spanning 62 target–candidate pairs; 5 had at least one candidate satisfying all four windows across 12 pairs; and only 2 targets contained candidates meeting both criteria simultaneously across 3 pairs.
 
-On target `25249`, both whole-curve fits missed the 0.15-decade subthreshold limit at 0.1 V. The errors were 0.178 decades for `2717` and 1.626 for `17715`.
+On target `25249`, both whole-curve fits exceeded the 0.15-decade subthreshold bound at 0.1 V, recording `0.178` decades for candidate `2717` and `1.626` decades for candidate `17715`.
 
-Target `25985` still had two fits after both checks. Candidates `23112` and `20494` had whole-curve errors of 2.127% and 3.154%, and their curves differed by 1.968%. Their `DonorEmid` values were 0.135 and 0.071 eV, a difference of 0.357 on the normalized scale.
+Target `25985` still retained two distinct fits after enforcing both criteria: candidates `23112` and `20494` achieved whole-curve errors of `2.127%` and `3.154%` with `1.968%` pairwise curve distance, while `DonorEmid` differed between `0.135` and `0.071 eV` (`0.357` normalized).
 
 ## Reproduction
 
